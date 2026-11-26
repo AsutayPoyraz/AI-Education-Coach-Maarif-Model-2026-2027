@@ -1,0 +1,1883 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Eğitim Koçu — Maarif Modeli 2026-2027</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --card2:#273449; --accent:#38bdf8;
+    --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --text:#e2e8f0; --muted:#94a3b8;
+    --purple:#a78bfa;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Segoe UI', system-ui, sans-serif; background:var(--bg);
+    color:var(--text); line-height:1.7; padding:24px;}
+  .wrap{max-width:980px; margin:0 auto;}
+  header{text-align:center; padding:20px; margin-bottom:24px;
+    background:linear-gradient(135deg,#1e293b,#0f172a);
+    border:1px solid #334155; border-radius:16px;}
+  header h1{font-size:1.6rem; color:var(--accent);}
+  header p{color:var(--muted); font-size:.9rem; margin-top:6px;}
+  .backend-badge{font-size:.72rem; padding:3px 10px; border-radius:20px;
+    display:inline-block; margin-top:8px;}
+  .backend-badge.on{background:rgba(34,197,94,.15); color:var(--ok);}
+  .backend-badge.off{background:rgba(245,158,11,.15); color:var(--warn);}
+  .stats-bar{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:10px;}
+  .stat-pill{font-size:.78rem; font-weight:700; padding:5px 12px; border-radius:20px;
+    background:linear-gradient(135deg,rgba(167,139,250,.18),rgba(96,165,250,.12));
+    border:1px solid rgba(167,139,250,.35); color:#e9e8ff; transition:transform .2s;}
+  .stat-pill.pulse{animation:statPulse .5s ease;}
+  @keyframes statPulse{0%{transform:scale(1);} 40%{transform:scale(1.18);} 100%{transform:scale(1);}}
+  #toastWrap{position:fixed; top:18px; right:18px; z-index:9999; display:flex; flex-direction:column; gap:10px;}
+  .toast{background:linear-gradient(135deg,#7c3aed,#2563eb); color:#fff; padding:14px 18px;
+    border-radius:14px; box-shadow:0 8px 24px rgba(0,0,0,.35); font-size:.85rem; font-weight:700;
+    max-width:280px; animation:toastIn .35s ease, toastOut .4s ease 3.6s forwards;}
+  .toast .t-title{font-size:.95rem; margin-bottom:2px;}
+  .toast .t-sub{font-weight:500; opacity:.9; font-size:.78rem;}
+  @keyframes toastIn{from{transform:translateX(120%); opacity:0;} to{transform:translateX(0); opacity:1;}}
+  @keyframes toastOut{to{transform:translateX(120%); opacity:0;}}
+  #confettiWrap{position:fixed; inset:0; pointer-events:none; z-index:9998; overflow:hidden;}
+  .confetti-piece{position:absolute; top:-20px; font-size:20px; animation:confettiFall linear forwards;}
+  @keyframes confettiFall{to{transform:translateY(110vh) rotate(360deg); opacity:.3;}}
+  .stepper{display:flex; align-items:center; justify-content:center; gap:4px;
+    margin-top:16px; flex-wrap:wrap;}
+  .step{display:flex; align-items:center; gap:8px;}
+  .step .dot{width:28px; height:28px; border-radius:50%; background:var(--card2);
+    border:2px solid #3b4a63; color:var(--muted); font-size:.8rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center; transition:.25s;}
+  .step .lbl{font-size:.72rem; color:var(--muted); transition:.25s;}
+  .step.done .dot{background:var(--ok); border-color:var(--ok); color:#0f172a;}
+  .step.done .lbl{color:var(--ok);}
+  .step.active .dot{background:var(--accent); border-color:var(--accent); color:#0f172a;
+    box-shadow:0 0 0 4px rgba(56,189,248,.2);}
+  .step.active .lbl{color:var(--accent); font-weight:700;}
+  .step-line{width:28px; height:2px; background:#3b4a63; margin:0 2px;}
+  .step-line.done{background:var(--ok);}
+
+  .card{background:var(--card); border:1px solid #334155; border-radius:14px;
+    padding:20px; margin-bottom:18px;}
+  .card h2{font-size:1.1rem; color:var(--accent); margin-bottom:14px;
+    border-left:4px solid var(--accent); padding-left:10px;}
+  label{display:block; font-size:.85rem; color:var(--muted); margin:12px 0 4px;}
+  .optional{color:#64748b; font-weight:400; font-size:.8rem;}
+  .required{color:var(--bad); font-weight:700;}
+  input, select, textarea{width:100%; padding:10px 12px; background:var(--card2);
+    border:1px solid #3b4a63; border-radius:8px; color:var(--text);
+    font-size:.95rem; font-family:inherit;}
+  select:disabled, input:disabled{opacity:.5; cursor:not-allowed;}
+  option:disabled{color:#64748b; font-style:italic;}
+  button{cursor:pointer; border:none; border-radius:8px; padding:11px 20px;
+    font-size:.95rem; font-weight:600; transition:.2s; font-family:inherit;}
+  .btn-primary{background:var(--accent); color:#0f172a;}
+  .btn-primary:hover{background:#7dd3fc;}
+  .btn-ghost{background:transparent; border:1px solid #3b4a63; color:var(--text);}
+  .btn-ghost:hover{background:var(--card2);}
+  .btn-ai{background:linear-gradient(135deg,#a78bfa,#c084fc); color:#0f172a;}
+  .btn-ai:hover{background:linear-gradient(135deg,#c4b5fd,#d8b4fe);}
+  .btn-primary:disabled, .btn-ghost:disabled, .btn-ai:disabled{opacity:.4; cursor:not-allowed;}
+  .btn-sm{padding:7px 14px; font-size:.85rem;}
+  .row{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media(max-width:640px){ .grid-2{grid-template-columns:1fr;} }
+
+  .drop-zone{border:2px dashed #3b4a63; border-radius:12px; padding:24px 16px;
+    text-align:center; cursor:pointer; transition:.2s; color:var(--muted);
+    background:rgba(56,189,248,.03);}
+  .drop-zone:hover, .drop-zone.drag-over{border-color:var(--accent);
+    background:rgba(56,189,248,.08);}
+  .dz-icon{font-size:2rem; margin-bottom:6px;}
+  .file-list{margin-top:12px; display:flex; flex-direction:column; gap:8px;}
+  .file-item{display:flex; align-items:center; gap:12px; background:var(--card2);
+    padding:8px 12px; border-radius:10px; border:1px solid #3b4a63;}
+  .file-thumb{width:44px; height:44px; object-fit:cover; border-radius:8px;
+    border:1px solid #3b4a63;}
+  .file-icon{width:44px; height:44px; display:flex; align-items:center;
+    justify-content:center; font-size:1.6rem;}
+  .file-meta{flex:1; min-width:0;}
+  .file-name{font-weight:600; font-size:.9rem; overflow:hidden;
+    text-overflow:ellipsis; white-space:nowrap;}
+  .file-size{font-size:.78rem; color:var(--muted);}
+  .file-remove{background:transparent; color:var(--bad); padding:6px 10px;
+    border-radius:6px; font-size:1rem;}
+  .file-remove:hover{background:rgba(239,68,68,.15);}
+
+  .q{background:var(--card2); border-radius:8px; padding:16px;
+    margin-bottom:12px; border:1px solid #334155; border-left:4px solid #475569;}
+  .q .stem{font-weight:700; margin-bottom:12px; display:flex; gap:8px; white-space:pre-line;}
+  .q .stem .qnum{flex-shrink:0; width:22px; height:22px; border-radius:4px;
+    background:#334155; color:var(--muted); font-size:.75rem; font-weight:800;
+    display:flex; align-items:center; justify-content:center;}
+  .opt{display:flex; align-items:flex-start; gap:10px; padding:8px 10px;
+    border-radius:8px; cursor:pointer; transition:.15s; margin-bottom:5px;
+    border:1px solid transparent;}
+  .opt:hover{background:#2f4059;}
+  .opt.selected{border-color:var(--accent); background:#1c3b52;}
+  .opt input{margin-top:3px; accent-color:var(--accent);}
+  .score-box{text-align:center; padding:24px; border-radius:14px; margin-bottom:16px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;}
+  .score-box.pass{background:rgba(34,197,94,.1); border:2px solid var(--ok);}
+  .score-box.fail{background:rgba(239,68,68,.08); border:2px solid var(--bad);}
+  .score-num{font-size:3rem; font-weight:800;}
+  .feedback{margin-top:4px; font-size:.9rem; color:var(--muted);}
+
+  .ring-wrap{position:relative; width:150px; height:150px;}
+  .ring-wrap svg{transform:rotate(-90deg);}
+  .ring-bg{fill:none; stroke:#334155; stroke-width:12;}
+  .ring-fg{fill:none; stroke-width:12; stroke-linecap:round;
+    transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1), stroke 1s;}
+  .ring-center{position:absolute; inset:0; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;}
+  .ring-center .score-num{font-size:2.3rem; line-height:1;}
+  .ring-center .ring-sub{font-size:.7rem; color:var(--muted); margin-top:2px;}
+
+  .analysis{background:var(--card2); border-radius:10px;
+    margin-bottom:10px; border-left:3px solid var(--warn); overflow:hidden;}
+  .analysis-head{display:flex; justify-content:space-between; align-items:center;
+    gap:10px; padding:12px 14px; cursor:pointer; user-select:none;}
+  .analysis-head:hover{background:rgba(255,255,255,.03);}
+  .analysis-head .chev{color:var(--muted); transition:transform .2s; flex-shrink:0;}
+  .analysis.open .analysis-head .chev{transform:rotate(90deg);}
+  .analysis-body{max-height:0; overflow:hidden; transition:max-height .25s ease;
+    padding:0 14px; white-space:pre-line;}
+  .analysis.open .analysis-body{max-height:500px; padding:0 14px 14px;}
+  .analysis strong{color:var(--warn);}
+  .analysis .cause{color:#fca5a5; font-size:.88rem; margin-top:4px;}
+  .hidden{display:none;}
+  .hint{font-size:.8rem; color:var(--muted); margin-top:8px; font-style:italic;}
+  .context-bar{font-size:.82rem; color:var(--muted); margin-bottom:14px;
+    padding:8px 12px; background:var(--card2); border-radius:8px;
+    border-left:3px solid var(--accent);}
+  .context-bar.custom{border-left-color:var(--purple); color:#d8cefa;}
+  .progress-wrap{height:8px; background:var(--card2); border-radius:4px;
+    overflow:hidden; margin-top:10px;}
+  .progress-bar{height:100%; background:linear-gradient(90deg,#38bdf8,#22c55e);
+    width:0; transition:width .3s;}
+  .live{font-size:.85rem; color:var(--muted); margin-top:6px;}
+
+  .lesson-wrap{animation:fadeIn .4s ease-in;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .hoca-header{
+    background:linear-gradient(135deg,rgba(56,189,248,.15),rgba(167,139,250,.1));
+    border:1px solid rgba(56,189,248,.3); border-radius:14px; padding:18px 20px;
+    margin-bottom:20px;}
+  .hoca-header.custom{border-color:rgba(167,139,250,.5);
+    background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(244,114,182,.08));}
+  .hoca-header .meta-line{font-size:.78rem; color:var(--muted); margin-bottom:6px;}
+  .hoca-header h3{font-size:1.4rem; color:var(--accent); margin-bottom:8px;}
+  .hoca-header.custom h3{color:var(--purple);}
+  .hoca-header .seviye{font-size:.8rem; color:var(--purple);}
+  .hoca-giris{
+    background:linear-gradient(135deg,rgba(167,139,250,.08),rgba(244,114,182,.05));
+    border-left:4px solid var(--purple); border-radius:10px;
+    padding:16px 18px; margin-bottom:22px; font-size:.95rem; line-height:1.8;
+    color:#d8cefa; white-space:pre-line;}
+  .hoca-giris::before{
+    content:"👨‍🏫 Hocanın Girişi"; display:block; font-size:.78rem;
+    font-weight:700; letter-spacing:.5px; color:var(--purple);
+    margin-bottom:8px; text-transform:uppercase;}
+  .section-title{
+    font-size:1.1rem; font-weight:700; color:var(--accent);
+    margin:28px 0 14px; padding-bottom:8px;
+    border-bottom:2px solid rgba(56,189,248,.25);
+    display:flex; align-items:center; gap:8px;}
+  .section-title .icon{font-size:1.2rem;}
+  .kavram-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:10px; margin-bottom:16px;}
+  .kavram{background:var(--card2); padding:12px 14px; border-radius:10px;
+    border-left:3px solid var(--ok); font-size:.9rem;}
+  .kavram .terim{font-weight:700; color:var(--ok); margin-bottom:4px; font-size:.95rem;}
+  .kavram .tanim{color:var(--muted); font-size:.85rem; line-height:1.5;}
+  .kazanim-list{list-style:none; padding:0; margin-bottom:16px;}
+  .kazanim-list li{padding:8px 12px 8px 34px; position:relative;
+    background:var(--card2); border-radius:8px; margin-bottom:6px;
+    font-size:.9rem; border-left:3px solid var(--accent);}
+  .kazanim-list li::before{content:"🎯"; position:absolute; left:10px;}
+  .bolum{background:var(--card2); border-radius:12px; padding:16px 18px;
+    margin-bottom:14px; border-left:4px solid var(--accent);}
+  .bolum h4{color:var(--accent); font-size:1rem; margin-bottom:10px;
+    display:flex; align-items:center; gap:8px;}
+  .bolum .num{display:inline-flex; align-items:center; justify-content:center;
+    width:24px; height:24px; border-radius:50%;
+    background:var(--accent); color:#0f172a; font-weight:800; font-size:.8rem; flex-shrink:0;}
+  .bolum p{margin-bottom:8px; font-size:.93rem; white-space:pre-line;}
+  .ipucu-liste{list-style:none; padding:0;}
+  .ipucu-liste li{background:rgba(245,158,11,.08); border-left:3px solid var(--warn);
+    padding:10px 14px 10px 38px; border-radius:8px; margin-bottom:8px;
+    font-size:.9rem; position:relative;}
+  .ipucu-liste li::before{content:"🔑"; position:absolute; left:12px; top:10px;}
+  .ozet-kutu{background:linear-gradient(135deg,rgba(167,139,250,.1),rgba(56,189,248,.06));
+    border:1px solid rgba(167,139,250,.3); border-radius:12px;
+    padding:16px 18px; margin-bottom:16px;}
+  .ozet-kutu ul{padding-left:22px; margin:0;}
+  .ozet-kutu li{margin-bottom:6px; font-size:.9rem;}
+  .ozet-kutu li b{color:var(--purple);}
+  .load-status{font-size:.85rem; padding:8px 12px; border-radius:8px;
+    margin-top:10px; display:none;}
+  .load-status.info{background:rgba(56,189,248,.1); color:var(--accent); display:block;}
+  .load-status.err{background:rgba(239,68,68,.1); color:#fca5a5; display:block;}
+  .load-status.ok{background:rgba(34,197,94,.1); color:var(--ok); display:block;}
+  .load-status.analyzing{background:rgba(167,139,250,.15); color:var(--purple); display:block;}
+  .url-row{display:flex; gap:8px; align-items:flex-end;}
+  .url-row input{flex:1;}
+</style>
+</head>
+<body>
+<div id="toastWrap"></div>
+<div id="confettiWrap"></div>
+<div class="wrap">
+
+  <header>
+    <h1>🎯 AI Eğitim Koçu — Maarif Modeli 2026-2027</h1>
+    <p>Kademe → Sınıf → Ders → <b>Konu Seç</b> · veya <b>Sadece Kaynak Yükle → AI Analiz Etsin</b></p>
+    <span id="backendBadge" class="backend-badge off">● Backend kontrol ediliyor...</span>
+    <div id="statsBar" class="stats-bar">
+      <span class="stat-pill" id="statStreak" title="Üst üste çalışma serisi">🔥 0 gün</span>
+      <span class="stat-pill" id="statXp" title="Toplam deneyim puanı">⭐ 0 XP</span>
+      <span class="stat-pill" id="statLevel" title="Seviye">🏅 Seviye 1</span>
+      <span class="stat-pill" id="statBadges" title="Kazanılan rozetler">🎖️ 0 rozet</span>
+    </div>
+    <div id="resumeBanner" class="hidden" style="margin-top:12px; background:rgba(167,139,250,.12); border:1px solid rgba(167,139,250,.4); border-radius:10px; padding:10px 14px; font-size:.85rem; display:flex; gap:10px; align-items:center; justify-content:center; flex-wrap:wrap;">
+      <span>💾 Yarım kalan bir ders bulundu.</span>
+      <button class="btn-primary btn-sm" id="resumeBtn">▶️ Devam Et</button>
+      <button class="btn-ghost btn-sm" id="discardResumeBtn">✕ Yoksay</button>
+    </div>
+    <div class="stepper" id="stepper">
+      <div class="step" data-step="setup"><div class="dot">1</div><div class="lbl">Kurulum</div></div>
+      <div class="step-line" data-line="1"></div>
+      <div class="step" data-step="teach"><div class="dot">2</div><div class="lbl">Anlatım</div></div>
+      <div class="step-line" data-line="2"></div>
+      <div class="step" data-step="quiz"><div class="dot">3</div><div class="lbl">Sınav</div></div>
+      <div class="step-line" data-line="3"></div>
+      <div class="step" data-step="result"><div class="dot">4</div><div class="lbl">Karne</div></div>
+    </div>
+  </header>
+
+  <section id="setup" class="card">
+    <h2>1. Kurulum</h2>
+    <div class="grid-2">
+      <div>
+        <label>Eğitim Kademesi <span class="optional">(kaynak-only modda opsiyonel)</span></label>
+        <select id="level">
+          <option value="">-- Seç --</option>
+          <option value="ilkokul">İlkokul</option>
+          <option value="ortaokul">Ortaokul</option>
+          <option value="lise">Lise</option>
+        </select>
+      </div>
+      <div>
+        <label>Sınıf <span class="optional">(opsiyonel)</span></label>
+        <select id="grade" disabled><option value="">-- Önce kademe seç --</option></select>
+      </div>
+    </div>
+
+    <label>Ders <span class="optional">(opsiyonel)</span></label>
+    <select id="subject" disabled><option value="">-- Önce sınıf seç --</option></select>
+
+    <label>Konu <span class="optional">(kaynak-only modda gerekmez)</span> <span id="konuSayisi" class="optional"></span></label>
+    <select id="konu" disabled><option value="">-- Önce ders seç --</option></select>
+    <p class="hint" id="konuHint">Ders seçince o sınıf seviyesine uygun konular listelenecek.</p>
+
+    <label>Hedef Not (90–100)</label>
+    <input type="number" id="hedef" min="90" max="100" value="90">
+
+    <details style="margin-top:20px; background:var(--card2); padding:12px 16px; border-radius:10px;" open>
+      <summary style="cursor:pointer; font-weight:600; color:var(--purple);">
+        🤖 Kaynak Ekle → AI Analiz Etsin (isteğe bağlı — sadece kaynaktan ders istiyorsan buraya ekle)
+      </summary>
+      <div style="margin-top:14px;">
+        <label>Kaynak URL</label>
+        <div class="url-row">
+          <input type="text" id="sourceUrl" placeholder="https://...">
+          <button class="btn-ghost btn-sm" id="fetchUrlBtn">📥 Çek</button>
+        </div>
+
+        <label>Ya da metni yapıştır</label>
+        <textarea id="sourceText" rows="4" placeholder="Ders notunu, makaleyi veya herhangi bir metni buraya yapıştır..."></textarea>
+
+        <label>Ya da dosya yükle <span class="optional">(PDF, Word, PowerPoint, Excel, CSV, resim)</span></label>
+        <input type="file" id="fileInput" multiple hidden
+               accept=".pdf,.docx,.pptx,.xls,.xlsx,.csv,image/*">
+        <div class="drop-zone" id="dropZone" style="padding:16px;">
+          <div class="dz-icon" style="font-size:1.4rem;">📂</div>
+          <div style="font-size:.85rem;"><b>Sürükle</b> veya tıkla</div>
+        </div>
+        <div id="fileList" class="file-list"></div>
+        <div id="loadStatus" class="load-status"></div>
+        <p class="hint" style="margin-top:8px;">💡 Kaynak ekledikten sonra aşağıdaki <b>🤖 Sadece Kaynağı Analiz Et</b> butonuna basabilirsin. AI kaynağı analiz edip ders ve sınav üretecek.</p>
+      </div>
+    </details>
+
+    <div class="row">
+      <button class="btn-primary" id="startBtn" disabled>🎓 Dersi Başlat</button>
+      <button class="btn-ai hidden" id="sourceOnlyBtn">🤖 Sadece Kaynağı Analiz Et</button>
+      <button class="btn-ghost" id="resetBtn">♻️ Sıfırla</button>
+    </div>
+    <p class="hint" id="readyHint">Başlamak için: (a) kademe+sınıf+ders+konu seç <b>veya</b> (b) kaynak ekleyip "Sadece Kaynağı Analiz Et"e bas.</p>
+  </section>
+
+  <section id="teach" class="card hidden">
+    <h2>2. Hoca Anlatıyor</h2>
+    <div class="context-bar" id="teachContext"></div>
+    <div class="legend">
+      <span><i style="background:var(--purple)"></i> Hocanın girişi</span>
+      <span><i style="background:var(--accent)"></i> Bölüm / kavram</span>
+      <span><i style="background:var(--ok)"></i> Tanım</span>
+      <span><i style="background:var(--warn)"></i> İpucu</span>
+    </div>
+    <div id="lessonBox" class="lesson-wrap"></div>
+    <div class="row">
+      <button class="btn-primary" id="toQuizBtn">✅ Dersi Anladım, Sınava Geç</button>
+      <button class="btn-ghost" id="backToSetupBtn">← Kuruluma Dön</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <h2>📝 3. Yazılı Provası <span style="font-size:.7rem; color:var(--muted); font-weight:400;">(dikkatli cevapla)</span></h2>
+    <div class="context-bar" id="quizContext"></div>
+    <div class="live" id="liveScore">Puan: 0</div>
+    <div class="progress-wrap"><div class="progress-bar" id="progBar"></div></div>
+    <div id="questions" style="margin-top:16px;"></div>
+    <div class="row">
+      <button class="btn-primary" id="submitBtn">✅ Sınavı Bitir ve Değerlendir</button>
+    </div>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2>4. Değerlendirme & Hata Karnesi</h2>
+    <div class="context-bar" id="resultContext"></div>
+    <div id="scoreBox"></div>
+    <div id="analysisList"></div>
+    <div class="row">
+      <button class="btn-primary hidden" id="nextBtn">➡️ Başka Konuya Geç</button>
+      <button class="btn-primary hidden" id="retryBtn">🔁 Yeniden Test</button>
+      <button class="btn-ghost" id="backBtn">🏠 Baştan Başla</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   BACKEND
+   ========================================================= */
+const BACKEND_URL = 'http://localhost:3000';
+let backendAvailable = false;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+async function checkBackend(){
+  const badge = $('#backendBadge');
+  try{
+    const ctrl = new AbortController();
+    const t = setTimeout(()=>ctrl.abort(), 2000);
+    const res = await fetch(`${BACKEND_URL}/health`, {signal: ctrl.signal});
+    clearTimeout(t);
+    if(res.ok){
+      backendAvailable = true;
+      badge.className = 'backend-badge on';
+      badge.textContent = '● Yerel sunucu bağlı';
+      return;
+    }
+  } catch(e){}
+  backendAvailable = false;
+  badge.className = 'backend-badge off';
+  badge.textContent = '● Yerel sunucu yok — dosya yüklemek en güvenilir yol';
+}
+
+/* =========================================================
+   MÜFREDAT
+   ========================================================= */
+const MUFREDAT = {
+  ilkokul: {
+    2: { 'Türkçe': ['Değerlerimizle Varız','Atatürk ve Çocuk','Doğada Neler Oluyor?','Okuma Serüvenimiz','Yeteneklerimizi Tanıyoruz','Mucit Çocuk','Kültür Hazinemiz','Haklarımızı Biliyoruz'], 'Matematik': ['Sayılar ve Nicelikler (1)','Nesnelerin Geometrisi (1)','İşlemlerden Cebirsel Düşünmeye','Sayılar ve Nicelikler (2)','Nesnelerin Geometrisi (2)','Veriye Dayalı Araştırma'], 'Hayat Bilgisi': ['Ben ve Okulum','Yaşadığım Yer ve Ülkem','Sağlığım ve Güvenliğim','Doğa ve Çevre','Ailem ve Toplum','Bilim-Teknoloji ve Sanat'], 'İngilizce': ['Greetings','Family','Colors'] },
+    3: { 'Türkçe': ['Değerlerimizle Yaşıyoruz','Atatürk ve Kahramanlarımız','Doğayı Tanıyoruz','Bilgi Hazinemiz','Yeteneklerimizi Kullanıyoruz','Bilim Yolculuğu','Millî Kültürümüz','Hak ve Sorumluluklarımız'], 'Matematik': ['Sayılar ve Nicelikler (1)','Sayılar ve Nicelikler (2)','İşlemlerden Cebirsel Düşünmeye','Nesnelerin Geometrisi (1)','Nesnelerin Geometrisi (2)','Veriye Dayalı Araştırma'], 'Fen Bilimleri': ['Bilimsel Keşif Yolculuğu','Canlılar Dünyasına Yolculuk','Yer Bilimciler İş Başında','Maddeyi Tanıyalım Karıştırıp Ayıralım','Hareketi Keşfediyorum','Yaşamımızı Kolaylaştıran Elektrik','Toprağı Tanıyorum Tarımı Keşfediyorum','Canlıların Yaşam Alanlarına Yolculuk'], 'Hayat Bilgisi': ['Ben ve Okulum','Yaşadığım Yer ve Ülkem','Sağlığım ve Güvenliğim','Doğa ve Çevre','Ailem ve Toplum','Bilim-Teknoloji ve Sanat'], 'İngilizce': ['Greetings','Family'] },
+    4: { 'Türkçe': ['Erdemler','Millî Mücadele ve Atatürk','Doğa ve İnsan','Kütüphanemiz','Kendimizi Geliştiriyoruz','Bilim ve Teknoloji','Geçmişten Geleceğe Mirasımız','Demokratik Yaşam'], 'Matematik': ['Sayılar ve Nicelikler (1)','Sayılar ve Nicelikler (2)','İşlemlerden Cebirsel Düşünmeye','Nesnelerin Geometrisi (1)','Nesnelerin Geometrisi (2)','Nesnelerin Geometrisi (3)','Olayların Olasılığı ve Veriye Dayalı Araştırma'], 'Fen Bilimleri': ['Bilime Yolculuk','Sağlıklı Besleniyorum','Dünya\'mızı Keşfedelim','Maddenin Değişimi','Mıknatısı Keşfediyorum','Enerji Dedektifleri','Işığın Peşinde','Sürdürülebilir Şehirler ve Topluluklar'], 'Sosyal Bilgiler': ['Birlikte Yaşamak','Evimiz Dünya','Ortak Mirasımız','Yaşayan Demokrasimiz','Hayatımızdaki Ekonomi','Teknoloji ve Sosyal Bilimler'], 'İnsan Hakları Yurttaşlık ve Demokrasi': ['İnsan Olmak','Haklar ve Özgürlükler','Adalet ve Eşitlik'], 'Trafik Güvenliği': ['Trafikte Güvenlik','Trafik Kuralları'], 'Din Kültürü ve Ahlak Bilgisi': ['Günlük Hayattaki Dinî İfadeler','İslam\'ı Tanıyalım'], 'İngilizce': ['Classroom Rules','Nationality','Free Time'] }
+  },
+  ortaokul: {
+    5: { 'Türkçe': ['Oyun Dünyası','Atatürk\'ü Tanımak','Duygularımı Tanıyorum','Geleneklerimiz','İletişim ve Sosyal İlişkiler','Sağlıklı Yaşıyorum'], 'Matematik': ['Sayılar ve Nicelikler','İşlemlerle Cebirsel Düşünme','Geometrik Şekiller','Geometrik Nicelikler','İstatistiksel Araştırma Süreci','Veriden Olasılığa'], 'Fen Bilimleri': ['Gökyüzündeki Komşularımız','Kuvveti Tanıyalım','Canlıların Yapısına Yolculuk','Işığın Dünyası','Maddenin Doğası','Yaşamımızdaki Elektrik','Sürdürülebilir Yaşam ve Geri Dönüşüm'], 'Sosyal Bilgiler': ['Birlikte Yaşamak','Evimiz Dünya','Ortak Mirasımız','Yaşayan Demokrasimiz','Hayatımızdaki Ekonomi','Teknoloji ve Sosyal Bilimler'], 'Din Kültürü ve Ahlak Bilgisi': ['Allah İnancı','Namaz','Kur\'an-ı Kerim','Peygamber Kıssaları'], 'İngilizce': ['School Life','Personal Life','Family Life','Life in Nature'], 'Bilişim Teknolojileri ve Yazılım': ['Dijital Yurttaşlık','Donanım ve Yazılım','Algoritma','Bilişim Etiği'] },
+    6: { 'Türkçe': ['Dilimizin Zenginliği','Bağımsızlık Yolu','Farklı Dünyalar','İletişim ve Sosyal İlişkiler','Bilim ve Teknoloji','Lider Ruhlar'], 'Matematik': ['Sayılar ve Nicelikler','İşlemlerle Cebirsel Düşünme ve Değişimler','Geometrik Şekiller','Geometrik Nicelikler','İstatistiksel Araştırma Süreci','Veriden Olasılığa'], 'Fen Bilimleri': ['Güneş Sistemi ve Tutulmalar','Kuvvetin Etkisinde Hareket','Canlılarda Sistemler','Işığın Yansıması ve Renkler','Elektriğin İletimi ve Direnç','Maddenin Ayırt Edici Özellikleri','Sürdürülebilir Yaşam ve Etkileşim'], 'Sosyal Bilgiler': ['Birlikte Yaşamak','Evimiz Dünya','Ortak Mirasımız','Yaşayan Demokrasimiz','Hayatımızdaki Ekonomi','Teknoloji ve Sosyal Bilimler'], 'Din Kültürü ve Ahlak Bilgisi': ['Peygamber ve İlahi Kitap İnancı','Ramazan ve Oruç','Ahlaki Davranışlar'], 'İngilizce': ['School Life','Personal Life','Family Life','Life in the World'] },
+    7: { 'Türkçe': ['Hayat Boyu Gelişim','Bir Hilal Uğruna','İletişim ve Sosyal İlişkiler','Türk Sanatı','Okuma Kültürü','Hak ve Sorumluluklar'], 'Matematik': ['Sayılar ve Nicelikler','İşlemlerle Cebirsel Düşünme ve Değişimler','Dönüşüm','Geometrik Nicelikler','Geometrik Şekiller','İstatistiksel Araştırma Süreci','Veriden Olasılığa'], 'Fen Bilimleri': ['Uzay Çağı','Kuvvet ve Enerjiyi Keşfedelim','Vücudumuzdaki Sistemler','Işığın Kırılması ve Mercekler','Elektriklenme','Maddenin Doğasına Yolculuk','Sürdürülebilir Yaşam ve Enerji'], 'Sosyal Bilgiler': ['Birlikte Yaşamak','Evimiz Dünya','Ortak Mirasımız','Yaşayan Demokrasimiz','Hayatımızdaki Ekonomi','Teknoloji ve Sosyal Bilimler'], 'Din Kültürü ve Ahlak Bilgisi': ['Melekler ve Ahiret','Hac ve Umre','Ahlak','İslam Düşüncesi'], 'İngilizce': ['Appearance and Personality','Sports','Biographies','Wild Animals'], 'Teknoloji ve Tasarım': ['İnovasyon ve Buluş','Temel Tasarım Süreci','Bilgisayar Destekli Tasarım'] },
+    8: { 'Türkçe': ['İletişim ve Sosyal İlişkiler','Vatan Sevgisi','Doğa ve İnsan','Türk Hikâye Geleneği ve Destanları','Sanat ve Estetik','Akademik Düşünce Dünyası'], 'Matematik': ['Sayılar ve Nicelikler','Cebirsel Düşünme ve Değişimler','Geometrik Şekiller','Geometrik Nicelikler','Dönüşüm','İstatistiksel Araştırma Süreci','Veriden Olasılığa'], 'Fen Bilimleri': ['Mevsimler ve İklim','Yaşamı Kolaylaştıran Kuvvet','Yaşamın Gizemi','Sesin Dünyası','Periyodik Tablo ve Maddenin Etkileşimi','Elektriğin Yolculuğu','Sürdürülebilir Yaşam ve Madde Döngüleri'], 'T.C. İnkılap Tarihi ve Atatürkçülük': ['Mustafa Kemal\'in Hayatı','Birinci Dünya Savaşı','Millî Mücadele','Türkiye Cumhuriyeti\'nin Kuruluşu ve İnkılaplar'], 'Din Kültürü ve Ahlak Bilgisi': ['Kader İnancı','Zekât ve Sadaka','Din ve Hayat','Hz. Muhammed\'in Örnekliği'], 'İngilizce': ['Friendship','Teen Life','In the Kitchen','The Internet','Adventures'] }
+  },
+  lise: {
+    9: { 'Matematik': ['Sayılar','Nicelikler ve Değişimler','Geometrik Şekiller','Eşlik ve Benzerlik','Algoritma ve Bilişim','İstatistiksel Araştırma Süreci','Veriden Olasılığa'], 'Türk Dili ve Edebiyatı': ['Sözün İnceliği','Anlam Arayışı','Dilin Zenginliği'], 'Tarih': ['Geçmişin İnşa Sürecinde Tarih','Eski Çağ Medeniyetleri','Orta Çağ Medeniyetleri'], 'Coğrafya': ['Coğrafyanın Doğası','Doğal Sistemler ve Süreçler','Beşerî Sistemler ve Süreçler'], 'Fizik': ['Fizik Bilimi ve Kariyer Keşfi','Kuvvet ve Hareket','Akışkanlar','Enerji'], 'Kimya': ['Etkileşim','Çeşitlilik','Sürdürülebilirlik'], 'Biyoloji': ['Yaşam','Organizasyon'], 'Din Kültürü ve Ahlak Bilgisi': ['Allah-İnsan İlişkisi','İslam\'da İnanç Esasları','İslam\'da İbadetler'], 'İngilizce': ['School Life & Education','Personal Life & Well-being','Family Life & Home','Life in the World & Culture'], 'Sağlık Bilgisi ve Trafik Kültürü': ['Sağlıklı İnsan ve Toplum','Sağlıklı Yaşam Alışkanlıkları','Güvenli Ulaşım'] },
+    10: { 'Matematik': ['Sayılar','Nicelikler ve Değişimler','Sayma, Algoritma ve Bilişim','Geometrik Şekiller','Analitik İnceleme','İstatistiksel Araştırma Süreci','Veriden Olasılığa'], 'Türk Dili ve Edebiyatı': ['Sözün Ezgisi','Kelimelerin Ritmi','Dünden Bugüne','Nesillerin Mirası'], 'Tarih': ['Türkistan\'dan Türkiye\'ye (1040-1299)','Beylikten Devlete Osmanlı (1299-1453)','Cihan Devleti Osmanlı (1453-1683)'], 'Coğrafya': ['Dünyanın Yapısı','Nüfus','Ekonomik Faaliyetler'], 'Fizik': ['Elektrik ve Manyetizma','Dalgalar','Optik','Enerji'], 'Kimya': ['Kimyasal Tepkimeler','Karışımlar','Asit-Baz','Gazlar'], 'Biyoloji': ['Enerji (Fotosentez-Solunum)','Ekoloji','Komünite'], 'Felsefe': ['Felsefeye Giriş','Bilgi Felsefesi','Varlık Felsefesi','Ahlak Felsefesi'], 'Din Kültürü ve Ahlak Bilgisi': ['Allah-İnsan İlişkisi','Ahlak','İslam\'da Varlık ve Bilgi'], 'İngilizce': ['School Life & Education','Personal Life & Well-being','Life in the World & Culture'] },
+    11: { 'Matematik': ['Nicelikler ve Değişimler (1)','Nicelikler ve Değişimler (2)','Nicelikler ve Değişimler (3)','Geometrik Şekiller','İstatistiksel Araştırma Süreci'], 'Türk Dili ve Edebiyatı': ['Bir Diyeceğim Var!','Roman','Hikâye','Tiyatro','Şiir'], 'Tarih': ['Değişen Dünyada Osmanlı (1683-1789)','Dönüşüm Sürecinde Osmanlı (1789-1908)','Savaşlar Sarmalında Osmanlı (1908-1918)'], 'Coğrafya': ['Türkiye Ekonomisi','Türkiye\'de Nüfus','Ulaşım'], 'Fizik': ['Kuvvet ve Hareket','Elektrik ve Manyetizma','Optik'], 'Kimya': ['Etkileşim','Çeşitlilik','Sürdürülebilirlik','Kimyasal Denge'], 'Biyoloji': ['Tepki','Homeostazi','Sinir Sistemi','Endokrin Sistem'], 'Felsefe': ['Sanat Felsefesi','Siyaset Felsefesi','Çevre Sorunları ve Felsefe','Hukuk ve Felsefe'], 'Din Kültürü ve Ahlak Bilgisi': ['İslam\'da Varlık ve Bilgi','Ahlak','İslam Düşüncesinde Yorumlar'], 'İngilizce': ['Future Jobs','Sports','Social Media','Global Issues'] }
+  }
+};
+
+/* Örnek hazır konu içeriği (mevcut) */
+const KONU_ANLATIM = {
+  'kuvvet ve hareket': {
+    baslik:'Kuvvet ve Hareket', seviye:'Lise 9 · Fizik',
+    giris:`Bir cisme kuvvet uyguladığında hızı, yönü veya şekli değişir. Newton'ın hareket yasaları bu ilişkiyi açıklar.`,
+    kazanimlar:['Kuvveti tanımlar','Newton yasalarını açıklar'],
+    kavramlar:[
+      {terim:'Kuvvet',tanim:'Cismin hızını/yönünü değiştiren etki. Birimi Newton.'},
+      {terim:'Newton 1. Yasa',tanim:'Eylemsizlik: kuvvet yoksa cisim durumunu korur.'},
+      {terim:'Newton 2. Yasa',tanim:'F = m·a'}
+    ],
+    bolumler:[
+      {baslik:'Kuvvet Nedir?',icerik:['İtme veya çekme.','Birimi Newton (N).'],formul:'F = m·a'},
+      {baslik:'Newton Yasaları',icerik:['1. Eylemsizlik','2. F = m·a','3. Etki-tepki'],formul:'F₁ = -F₂'}
+    ],
+    cozumluOrnekler:[],
+    sikHatalar:[],
+    ipuclari:['1. yasa eylemsizlik','2. yasa F=m·a'],
+    ozet:['F = m·a','Etki = -Tepki'],
+    miniQuiz:[]
+  }
+};
+
+const SORU_HAVUZU = {
+  'kuvvet ve hareket': [
+    {id:'kh1',soru:'F = m·a hangi yasa?',secenekler:['1. Yasa','2. Yasa','3. Yasa','Yerçekimi'],cevap:1,cozum:'2. yasa.',hataNedenleri:{0:'Eylemsizlik',2:'Etki-tepki',3:'Yerçekimi'}},
+    {id:'kh2',soru:'Kuvvet birimi?',secenekler:['kg','m/s','Newton','Joule'],cevap:2,cozum:'Newton (N).',hataNedenleri:{0:'Kütle',1:'Hız',3:'Enerji'}}
+  ]
+};
+
+/* =========================================================
+   DURUM
+   ========================================================= */
+const FILE_ICONS = {pdf:'📕',doc:'📘',docx:'📘',ppt:'📙',pptx:'📙',xls:'📗',xlsx:'📗',csv:'📗'};
+let uploadedFiles = [];
+let fetchedSource = null;
+
+let state = {
+  level:null, grade:null, subject:null, konuKey:null, hedef:90,
+  files:[], sorular:[], cevaplar:{}, denemeNo:1, yanlislar:[], ekMetin:'',
+  isCustomSource:false, customLesson:null, customQuiz:null,
+  sourceAnalysis:null, sourceName:''
+};
+
+/* =========================================================
+   YARDIMCILAR
+   ========================================================= */
+function escapeHtml(str){
+  return (str||'').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+  }[ch]));
+}
+function normalize(str){
+  return (str||'').toLowerCase()
+    .replace(/i̇/g,'i').replace(/ı/g,'i').replace(/ş/g,'s')
+    .replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o')
+    .trim();
+}
+/* 🔧 DÜZELTME: JS'in \b (word boundary) sınıfı Türkçe harfleri (ç,ğ,ı,ö,ş,ü)
+   \w kabul etmediği için tanımıyor ve kelime sınırlarını yanlış hesaplıyor.
+   Bunun yerine Unicode harf sınıfına dayanan özel bir sınır kullanıyoruz. */
+function escRe(s){ return (s||'').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+/* 🔧 DÜZELTME: JS'in varsayılan toUpperCase() 'i' harfini (noktasız) 'I' yapar,
+   oysa Türkçe'de 'i'.toUpperCase() -> 'İ' (noktalı) olmalı. Bu yüzden şıklarda
+   "ifade" -> "Ifade" gibi yanlış/çirkin büyütmeler oluşuyordu. */
+function ilkHarfBuyuk(str){
+  str = str || '';
+  if(!str) return str;
+  return str.charAt(0).toLocaleUpperCase('tr-TR') + str.slice(1);
+}
+function wordRegex(word, flags){
+  const w = escRe(word);
+  // Önce/sonra bir harf/rakam YOKSA eşleş (Unicode harf desteğiyle)
+  return new RegExp('(?<![\\p{L}\\p{N}])' + w + '(?![\\p{L}\\p{N}])', (flags||'') + 'u');
+}
+const KONU_ANAHTARLARI = Object.keys(KONU_ANLATIM);
+function resolveKonuKey(konuAdi){
+  const direkt = (konuAdi||'').toLocaleLowerCase('tr').trim();
+  if(KONU_ANLATIM[direkt] && SORU_HAVUZU[direkt]) return direkt;
+  const normAd = normalize(konuAdi);
+  for(const key of KONU_ANAHTARLARI){
+    if(!SORU_HAVUZU[key]) continue;
+    const normKey = normalize(key);
+    if(normAd.includes(normKey) || normKey.includes(normAd)) return key;
+  }
+  return direkt;
+}
+function karistir(a){a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
+function siklariKaristir(s){
+  const k = karistir(s.secenekler.map((_,i)=>i));
+  const opts = k.map(i=>s.secenekler[i]);
+  const cevap = k.indexOf(s.cevap);
+  const hata = {};
+  for(const key in (s.hataNedenleri||{})) hata[k.indexOf(Number(key))] = s.hataNedenleri[key];
+  return {...s, secenekler:opts, cevap, hataNedenleri:hata};
+}
+function formatSize(b){if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(1)+' MB';}
+function setStatus(msg, type){
+  const el = $('#loadStatus');
+  el.className = 'load-status' + (type ? ' '+type : '');
+  el.textContent = msg || '';
+}
+function setStep(step){
+  const order = ['setup','teach','quiz','result'];
+  const idx = order.indexOf(step);
+  $$('.step').forEach((el,i)=>{
+    el.classList.remove('active','done');
+    if(i < idx) el.classList.add('done');
+    if(i === idx) el.classList.add('active');
+  });
+  $$('.step-line').forEach((el,i)=>{
+    el.classList.toggle('done', i < idx);
+  });
+}
+function extractPlainText(html){
+  try {
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    div.querySelectorAll('script, style, nav, footer, header, aside').forEach(el=>el.remove());
+    return div.textContent.replace(/\s+/g, ' ').trim();
+  } catch(e){ return html; }
+}
+function getCurrentLesson(){
+  return state.isCustomSource ? state.customLesson : KONU_ANLATIM[state.konuKey];
+}
+
+/* =========================================================
+   🆕 İLERLEME KAYDI (localStorage) — sayfa yenilense bile kaldığı yerden devam
+   ========================================================= */
+const PROGRESS_KEY = 'egitimKocuProgress_v1';
+function saveProgress(step){
+  try{
+    const { files, ...persistable } = state; // File nesneleri serileştirilemez, dışarıda bırak
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({ step, state: persistable, savedAt: Date.now() }));
+  } catch(e){ console.warn('İlerleme kaydedilemedi:', e); }
+}
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if(!raw) return null;
+    return JSON.parse(raw);
+  } catch(e){ return null; }
+}
+function clearProgress(){
+  try{ localStorage.removeItem(PROGRESS_KEY); } catch(e){}
+}
+function checkResumeBanner(){
+  const saved = loadProgress();
+  if(!saved || !saved.state || !saved.step || saved.step === 'setup'){ return; }
+  $('#resumeBanner').classList.remove('hidden');
+  $('#resumeBtn').onclick = () => {
+    state = { ...saved.state, files: [] };
+    $('#resumeBanner').classList.add('hidden');
+    if(saved.step === 'teach'){
+      renderLesson(); setStep('teach');
+      $('#setup').classList.add('hidden'); $('#teach').classList.remove('hidden');
+      $('#quiz').classList.add('hidden'); $('#result').classList.add('hidden');
+    } else if(saved.step === 'quiz'){
+      renderQuiz(); setStep('quiz');
+      $('#setup').classList.add('hidden'); $('#teach').classList.add('hidden');
+      $('#quiz').classList.remove('hidden'); $('#result').classList.add('hidden');
+    } else if(saved.step === 'result'){
+      showResult();
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+  $('#discardResumeBtn').onclick = () => {
+    clearProgress();
+    $('#resumeBanner').classList.add('hidden');
+  };
+}
+
+/* =========================================================
+   🆕 MOTİVASYON SİSTEMİ: XP, Seviye, Seri (Streak), Rozetler
+   Öğrenci her sınav bitirdiğinde XP kazanır, seviye atlar, günlük
+   çalışma serisi tutulur ve başarımlar için rozet/toast gösterilir.
+   Amaç: "bir konu daha çözeyim" dedirtmek.
+   ========================================================= */
+const STATS_KEY = 'egitimKocuStats_v1';
+const SEVIYE_ESIGI = 100; // her 100 XP'de bir seviye
+
+const ROZETLER = [
+  { id:'ilk_sinav',     ad:'İlk Adım',        aciklama:'İlk sınavını tamamladın!',           kontrol: s => s.toplamSinav >= 1 },
+  { id:'on_soru',       ad:'Isınma Turu',      aciklama:'Toplam 10 soru çözdün.',             kontrol: s => s.toplamSoru >= 10 },
+  { id:'elli_soru',     ad:'Soru Avcısı',      aciklama:'Toplam 50 soru çözdün.',              kontrol: s => s.toplamSoru >= 50 },
+  { id:'yuz_soru',      ad:'Maratoncu',        aciklama:'Toplam 100 soru çözdün.',             kontrol: s => s.toplamSoru >= 100 },
+  { id:'yuzde_yuz',     ad:'Mükemmeliyetçi',   aciklama:'Bir sınavda 100 tam puan aldın!',    kontrol: s => s.enYuksekPuan >= 100 },
+  { id:'uc_gun',        ad:'Kararlı',          aciklama:'3 gün üst üste çalıştın.',           kontrol: s => s.streak >= 3 },
+  { id:'yedi_gun',      ad:'Azimli',           aciklama:'7 gün üst üste çalıştın!',           kontrol: s => s.streak >= 7 },
+  { id:'bes_konu',      ad:'Konu Koleksiyoncusu', aciklama:'5 farklı konuyu tamamladın.',     kontrol: s => s.tamamlananKonular.length >= 5 },
+  { id:'seviye_5',      ad:'Yükseliyor',       aciklama:'Seviye 5\'e ulaştın.',                kontrol: s => s.seviye >= 5 },
+];
+
+function bosStats(){
+  return { xp:0, seviye:1, streak:0, sonAktifTarih:null, toplamSoru:0, toplamDogru:0,
+           toplamSinav:0, enYuksekPuan:0, tamamlananKonular:[], rozetler:[] };
+}
+function loadStats(){
+  try{
+    const raw = localStorage.getItem(STATS_KEY);
+    if(!raw) return bosStats();
+    return { ...bosStats(), ...JSON.parse(raw) };
+  } catch(e){ return bosStats(); }
+}
+function saveStats(s){
+  try{ localStorage.setItem(STATS_KEY, JSON.stringify(s)); } catch(e){ console.warn('İstatistik kaydedilemedi:', e); }
+}
+
+function gunFarki(t1, t2){
+  const a = new Date(t1); const b = new Date(t2);
+  a.setHours(0,0,0,0); b.setHours(0,0,0,0);
+  return Math.round((b - a) / 86400000);
+}
+
+function showToast(baslik, altYazi){
+  const wrap = $('#toastWrap');
+  if(!wrap) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `<div class="t-title">${escapeHtml(baslik)}</div><div class="t-sub">${escapeHtml(altYazi||'')}</div>`;
+  wrap.appendChild(el);
+  setTimeout(()=> el.remove(), 4200);
+}
+
+function confettiPatlat(){
+  const wrap = $('#confettiWrap');
+  if(!wrap) return;
+  const emojiler = ['🎉','⭐','🎊','✨','🏆'];
+  for(let i=0;i<28;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.textContent = emojiler[Math.floor(Math.random()*emojiler.length)];
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (2 + Math.random()*1.5) + 's';
+    p.style.fontSize = (14 + Math.random()*14) + 'px';
+    wrap.appendChild(p);
+    setTimeout(()=> p.remove(), 4000);
+  }
+}
+
+function updateStatsBar(pulse){
+  const s = loadStats();
+  const streakEl = $('#statStreak'), xpEl = $('#statXp'), lvlEl = $('#statLevel'), badgeEl = $('#statBadges');
+  if(!streakEl) return;
+  streakEl.textContent = `🔥 ${s.streak} gün`;
+  xpEl.textContent = `⭐ ${s.xp} XP`;
+  lvlEl.textContent = `🏅 Seviye ${s.seviye}`;
+  badgeEl.textContent = `🎖️ ${s.rozetler.length} rozet`;
+  if(pulse){
+    [streakEl, xpEl, lvlEl, badgeEl].forEach(el=>{
+      el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse');
+    });
+  }
+}
+
+/* Sınav bittiğinde çağrılır: XP ekler, seviyeyi günceller, streak'i
+   günceller, rozet kazanılıp kazanılmadığını kontrol eder ve
+   kazanılan her şey için toast/konfeti gösterir. */
+function updateStatsAfterQuiz({dogru, toplam, puan, konuAdi, hedefTutturuldu}){
+  const s = loadStats();
+  const bugun = new Date().toISOString().slice(0,10);
+
+  // Streak hesapla
+  if(!s.sonAktifTarih) s.streak = 1;
+  else {
+    const fark = gunFarki(s.sonAktifTarih, bugun);
+    if(fark === 0){ /* bugün zaten çalışılmış, streak aynı kalır */ }
+    else if(fark === 1){ s.streak += 1; }
+    else if(fark > 1){ s.streak = 1; }
+  }
+  s.sonAktifTarih = bugun;
+
+  // XP: doğru cevap başına 10, sınavı bitirme başına 15 sabit bonus, hedef tutunca +50
+  const kazanilanXp = dogru*10 + 15 + (hedefTutturuldu ? 50 : 0);
+  s.xp += kazanilanXp;
+  const yeniSeviye = Math.floor(s.xp / SEVIYE_ESIGI) + 1;
+  const seviyeAtladi = yeniSeviye > s.seviye;
+  s.seviye = yeniSeviye;
+
+  s.toplamSoru += toplam;
+  s.toplamDogru += dogru;
+  s.toplamSinav += 1;
+  s.enYuksekPuan = Math.max(s.enYuksekPuan, puan);
+  if(konuAdi && !s.tamamlananKonular.includes(konuAdi)) s.tamamlananKonular.push(konuAdi);
+
+  // Rozet kontrolü
+  const yeniRozetler = [];
+  ROZETLER.forEach(r=>{
+    if(!s.rozetler.includes(r.id) && r.kontrol(s)){
+      s.rozetler.push(r.id);
+      yeniRozetler.push(r);
+    }
+  });
+
+  saveStats(s);
+  updateStatsBar(true);
+
+  showToast(`⭐ +${kazanilanXp} XP kazandın!`, `Toplam ${s.xp} XP · Seviye ${s.seviye}`);
+  if(seviyeAtladi) setTimeout(()=> showToast(`🏅 Seviye Atladın!`, `Artık Seviye ${s.seviye}'sin.`), 500);
+  yeniRozetler.forEach((r,i)=> setTimeout(()=> showToast(`🎖️ Yeni Rozet: ${r.ad}`, r.aciklama), 900 + i*700));
+  if(hedefTutturuldu) confettiPatlat();
+}
+
+/* =========================================================
+   🆕 KAYNAK ANALİZİ — AI-benzeri yapı çıkarma
+   ========================================================= */
+function analyzeSource(text) {
+  text = text.replace(/\r\n/g, '\n').replace(/\t/g, '  ').trim();
+  text = text.replace(/^#{1,6}\s+/gm, '');
+
+  const lines = text.split('\n').map(l => l.trim());
+
+  const isHeading = (line, idx, allLines) => {
+    if (line.length < 3 || line.length > 120) return false;
+    if (/^(\d+[\.\)]|\d+\.\d+|[IVX]+\.|Bölüm\s+\d+|Ünite\s+\d+|Kısım\s+\d+|Madde\s+\d+|Konu\s+\d+)/i.test(line)) {
+      if (!/[.!?]$/.test(line)) return true;
+      if (line.length < 60) return true;
+    }
+    if (line.length < 80 && !/[.!?,;:]$/.test(line) && /[a-zA-ZçğıöşüÇĞİÖŞÜ]/.test(line)) {
+      const next = allLines[idx + 1];
+      if (!next) return false;
+      if (next.length > line.length * 1.5) return true;
+    }
+    return false;
+  };
+
+  const sections = [];
+  let current = null;
+
+  lines.forEach((line, idx) => {
+    if (line.length === 0) return;
+    if (isHeading(line, idx, lines)) {
+      if (current && current.icerik.length > 0) sections.push(current);
+      current = {
+        baslik: line.replace(/^\d+[\.\)]\s*/, '').replace(/^(Bölüm|Ünite|Kısım|Madde|Konu)\s+\d+[:\s]*/i, '').trim(),
+        icerik: []
+      };
+    } else {
+      if (!current) current = { baslik: 'Giriş', icerik: [] };
+      current.icerik.push(line);
+    }
+  });
+  if (current && current.icerik.length > 0) sections.push(current);
+
+  if (sections.length === 0) {
+    sections.push({ baslik: 'İçerik', icerik: lines.filter(l => l.length > 0) });
+  }
+
+  const allSentences = [];
+  sections.forEach(s => {
+    s.icerik.forEach(p => {
+      const parts = p.split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ])/);
+      parts.forEach(part => {
+        const t = part.trim();
+        if (t.length >= 25 && t.length <= 300) allSentences.push(t);
+      });
+    });
+  });
+
+  const stopwords = new Set(('ve veya ile bu şu o bir da de ki mi mı mu mü için gibi olarak olan olduğu olduğunu olduğundan olacak olmuş daha çok az en her bazı tüm hepsi şey zaman kadar sonra önce üzere ancak fakat ama lakin hem ne nasıl neden niçin çünkü ise eğer değil var yok olur olmaz yapar yapmak yapılan yapıldı etmek eder eden edilir ayrıca yani örneğin örnek böyle şöyle hangi kendi kendisi diğer bütün hep hala artık işte aynı birlikte arasında içinde dışında üzerinde altında yoluyla sayesinde dolayı dolayısıyla itibaren beri göre rağmen gerek gerekir gerekli ilgili birçok çoğu kimi hiçbir hiçbiri bunun bunu buna bundan onun onu ona ondan şunun şunu şuna şundan bana beni bende benden sana seni sende senden ona bize bizi bizde bizden size sizi sizde sizden ancak sadece yalnızca belki mutlaka kesinlikle genellikle çoğunlukla bazen nadiren tekrar yine hâlâ henüz artık şimdi bugün dün yarın burada şurada orada nerede niye aslında tabii elbette').split(' '));
+
+  const wordFreq = {};
+  allSentences.forEach(sent => {
+    sent.toLowerCase().replace(/[^\wçğıöşüâîû\s]/g, ' ').split(/\s+/).forEach(w => {
+      w = w.trim();
+      if (w.length >= 4 && !stopwords.has(w) && !/^\d+$/.test(w)) {
+        wordFreq[w] = (wordFreq[w] || 0) + 1;
+      }
+    });
+  });
+
+  const keywords = Object.entries(wordFreq)
+    .sort((a, b) => b[1] - a[1])
+    .filter(([w, c]) => c >= 2)
+    .slice(0, 20)
+    .map(x => x[0]);
+
+  const definitions = [];
+  sections.forEach(s => {
+    s.icerik.forEach(p => {
+      const m1 = p.match(/^([^:.]{2,60}):\s+(.{15,250})$/);
+      if (m1) definitions.push({ term: m1[1].trim(), def: m1[2].trim() });
+      const m2 = p.match(/^([^,.]{2,60}),\s*(.{15,200}?)(?:[''´`]?[dt][iı]r)\.?$/i);
+      if (m2) definitions.push({ term: m2[1].trim(), def: m2[2].trim() });
+    });
+  });
+
+  return { sections, allSentences, keywords, definitions };
+}
+
+/* =========================================================
+   🆕 KAYNAKTAN SORU ÜRET
+   ========================================================= */
+function generateQuestionsFromSource(analysis, count = 10) {
+  const { allSentences, keywords, definitions } = analysis;
+  const questions = [];
+  const usedSentences = new Set();
+
+  const shuffled = [...allSentences].sort(() => Math.random() - 0.5);
+
+  // 1. BOŞLUK DOLDURMA
+  for (const sent of shuffled) {
+    if (questions.length >= count) break;
+    if (usedSentences.has(sent)) continue;
+    if (sent.length < 40 || sent.length > 200) continue;
+
+    const kw = keywords.find(k => wordRegex(k, 'i').test(sent));
+    if (!kw) continue;
+
+    const re = wordRegex(kw, 'i');
+    const blanked = sent.replace(re, '______');
+
+    const distractors = keywords.filter(k => k !== kw).sort(() => Math.random() - 0.5).slice(0, 3);
+    if (distractors.length < 3) continue;
+
+    const opts = [kw, ...distractors].sort(() => Math.random() - 0.5);
+    questions.push({
+      id: 'auto_bd_' + questions.length,
+      soru: 'Boşluğu tamamlayın:\n"' + blanked + '"',
+      secenekler: opts.map(o => ilkHarfBuyuk(o)),
+      cevap: opts.indexOf(kw),
+      cozum: 'Doğru cevap: "' + kw + '"\nKaynaktaki cümle: "' + sent + '"',
+      hataNedenleri: {}
+    });
+    usedSentences.add(sent);
+  }
+
+  // 2. DOĞRU / YANLIŞ
+  for (const sent of shuffled) {
+    if (questions.length >= count) break;
+    if (usedSentences.has(sent)) continue;
+    if (sent.length < 30 || sent.length > 250) continue;
+
+    const kw = keywords.find(k => wordRegex(k, 'i').test(sent));
+    if (!kw) continue;
+
+    const makeTrue = Math.random() > 0.5;
+    let displaySent = sent;
+    let correctIndex = 0;
+
+    if (!makeTrue) {
+      const wrong = keywords.filter(k => k !== kw && !sent.toLowerCase().includes(k.toLowerCase()))
+        .sort(() => Math.random() - 0.5)[0];
+      if (!wrong) continue;
+      const re = wordRegex(kw, 'i');
+      displaySent = sent.replace(re, wrong);
+      correctIndex = 1;
+    }
+
+    questions.push({
+      id: 'auto_dy_' + questions.length,
+      soru: 'Aşağıdaki ifade kaynağa göre doğru mu?\n\n"' + displaySent + '"',
+      secenekler: ['Doğru', 'Yanlış'],
+      cevap: correctIndex,
+      cozum: 'Kaynaktaki doğru hali:\n"' + sent + '"',
+      hataNedenleri: { [1 - correctIndex]: correctIndex === 0 ? 'Kaynaktaki ifade bu değil' : 'Kaynaktaki ifade doğru' }
+    });
+    usedSentences.add(sent);
+  }
+
+  // 3. TANIM EŞLEŞTİRME
+  if (definitions.length >= 4) {
+    const shuffledDefs = [...definitions].sort(() => Math.random() - 0.5);
+    for (const d of shuffledDefs) {
+      if (questions.length >= count) break;
+      const others = definitions.filter(x => x !== d).sort(() => Math.random() - 0.5).slice(0, 3);
+      if (others.length < 3) continue;
+
+      const allOpts = [d.def, ...others.map(o => o.def)];
+      const shortOpts = allOpts.map(o => o.length > 100 ? o.slice(0, 97) + '...' : o);
+      const opts = [...shortOpts].sort(() => Math.random() - 0.5);
+      const correctIdx = opts.indexOf(d.def.length > 100 ? d.def.slice(0, 97) + '...' : d.def);
+
+      if (correctIdx < 0) continue;
+
+      questions.push({
+        id: 'auto_tn_' + questions.length,
+        soru: '"' + d.term + '" nedir?',
+        secenekler: opts,
+        cevap: correctIdx,
+        cozum: '"' + d.term + '": ' + d.def,
+        hataNedenleri: {}
+      });
+    }
+  }
+
+  // 4. YEDEK — anahtar kelime eşleştirme
+  if (questions.length < count) {
+    const kwShuffled = [...keywords].sort(() => Math.random() - 0.5);
+    for (const kw of kwShuffled) {
+      if (questions.length >= count) break;
+      const sent = allSentences.find(s => wordRegex(kw, 'i').test(s));
+      if (!sent || usedSentences.has(sent)) continue;
+
+      const distractors = keywords.filter(k => k !== kw).sort(() => Math.random() - 0.5).slice(0, 3);
+      if (distractors.length < 3) continue;
+
+      const re = wordRegex(kw, 'i');
+      const blanked = sent.replace(re, '______');
+      const opts = [kw, ...distractors].sort(() => Math.random() - 0.5);
+
+      questions.push({
+        id: 'auto_kw_' + questions.length,
+        soru: 'Aşağıdaki cümlede boşluğa hangi kavram gelmelidir?\n\n"' + blanked + '"',
+        secenekler: opts.map(o => ilkHarfBuyuk(o)),
+        cevap: opts.indexOf(kw),
+        cozum: 'Doğru cevap: "' + kw + '"\nKaynak: "' + sent + '"',
+        hataNedenleri: {}
+      });
+      usedSentences.add(sent);
+    }
+  }
+
+  return questions.slice(0, count);
+}
+
+/* =========================================================
+   🆕 KAYNAKTAN DERS ÜRET
+   ========================================================= */
+function generateLessonFromSource(analysis, sourceName = 'Kaynak') {
+  const { sections, allSentences, keywords, definitions } = analysis;
+
+  const baslik = (sections[0]?.baslik || sourceName).slice(0, 80);
+
+  let bolumler = sections.slice(0, 8).map(s => ({
+    baslik: (s.baslik || 'Bölüm').slice(0, 100),
+    icerik: s.icerik.filter(p => p.length > 15).slice(0, 6).map(p => p.slice(0, 500))
+  })).filter(b => b.icerik.length > 0);
+
+  if (bolumler.length === 0 && allSentences.length > 0) {
+    const chunkSize = Math.ceil(allSentences.length / 4);
+    for (let i = 0; i < 4; i++) {
+      const slice = allSentences.slice(i * chunkSize, (i + 1) * chunkSize);
+      if (slice.length === 0) break;
+      bolumler.push({ baslik: 'Bölüm ' + (i + 1), icerik: slice.slice(0, 5) });
+    }
+  }
+
+  const kavramlar = [];
+  definitions.slice(0, 6).forEach(d => {
+    kavramlar.push({ terim: d.term.slice(0, 60), tanim: d.def.slice(0, 200) });
+  });
+  keywords.slice(0, 8 - kavramlar.length).forEach(k => {
+    const sent = allSentences.find(s => wordRegex(k, 'i').test(s));
+    kavramlar.push({
+      terim: ilkHarfBuyuk(k),
+      tanim: sent ? sent.slice(0, 200) : 'Kaynakta geçen anahtar kavram'
+    });
+  });
+
+  const ozet = [];
+  bolumler.forEach(b => {
+    if (b.icerik.length > 0) {
+      const first = b.icerik[0].split(/(?<=[.!?])\s+/)[0];
+      if (first && first.length > 20) ozet.push(first.slice(0, 200));
+    }
+  });
+  if (ozet.length === 0) allSentences.slice(0, 5).forEach(s => ozet.push(s.slice(0, 200)));
+
+  return {
+    baslik,
+    seviye: sourceName + ' · Otomatik Kaynak Analizi',
+    giris: 'Bu ders, yüklediğiniz "' + sourceName + '" kaynağının otomatik analizi ile oluşturuldu. ' +
+           'Kaynakta ' + sections.length + ' bölüm, ' + allSentences.length + ' cümle ve ' +
+           keywords.length + ' anahtar kavram tespit edildi. Anlatım, kaynağın kendi yapısına göre düzenlendi.',
+    kazanimlar: keywords.slice(0, 5).map(k => '"' + k + '" kavramını açıklar ve kaynak bağlamında kullanır'),
+    kavramlar: kavramlar.slice(0, 8),
+    bolumler,
+    cozumluOrnekler: [],
+    sikHatalar: [],
+    ipuclari: [
+      'Toplam ' + allSentences.length + ' cümle analiz edildi',
+      'Anahtar kavramlar: ' + keywords.slice(0, 8).join(', '),
+      'Sınav soruları doğrudan bu kaynaktan üretildi'
+    ],
+    ozet,
+    miniQuiz: []
+  };
+}
+
+/* =========================================================
+   🆕 KAYNAK VAR MI KONTROLÜ — butonu göster/gizle
+   ========================================================= */
+function updateSourceOnlyBtn(){
+  const hasSource = uploadedFiles.length > 0 ||
+                    ($('#sourceText').value.trim().length > 50) ||
+                    (fetchedSource && fetchedSource.text.length > 50);
+  $('#sourceOnlyBtn').classList.toggle('hidden', !hasSource);
+}
+
+/* =========================================================
+   KADEME → SINIF → DERS → KONU
+   ========================================================= */
+function populateGrades(){
+  const level = $('#level').value, g = $('#grade');
+  g.innerHTML = '<option value="">-- Sınıf Seç --</option>';
+  if(!level || !MUFREDAT[level]){g.disabled=true; populateSubjects(); return;}
+  Object.keys(MUFREDAT[level]).forEach(s=>{
+    const o = document.createElement('option'); o.value=s; o.textContent=s+'. Sınıf'; g.appendChild(o);
+  });
+  g.disabled = false; populateSubjects();
+}
+function populateSubjects(){
+  const level = $('#level').value, grade = $('#grade').value, s = $('#subject');
+  s.innerHTML = '<option value="">-- Ders Seç --</option>';
+  if(!level || !grade || !MUFREDAT[level]?.[grade]){s.disabled=true; populateKonular(); return;}
+  Object.keys(MUFREDAT[level][grade]).forEach(d=>{
+    const o = document.createElement('option'); o.value=d; o.textContent=d; s.appendChild(o);
+  });
+  s.disabled = false; populateKonular();
+}
+function populateKonular(){
+  const level = $('#level').value, grade = $('#grade').value, subject = $('#subject').value;
+  const k = $('#konu');
+  k.innerHTML = '<option value="">-- Konu Seç --</option>';
+
+  if(!level || !grade || !subject || !MUFREDAT[level]?.[grade]?.[subject]){
+    k.disabled = true;
+    $('#konuSayisi').textContent = '';
+    $('#konuHint').textContent = 'Ders seçince o sınıf seviyesine uygun konular listelenecek.';
+    updateStartState();
+    return;
+  }
+  const konular = MUFREDAT[level][grade][subject];
+  let hazirSayi = 0;
+  konular.forEach(kn=>{
+    const key = resolveKonuKey(kn);
+    const hazir = !!(KONU_ANLATIM[key] && SORU_HAVUZU[key]);
+    const o = document.createElement('option');
+    o.value = kn;
+    o.dataset.konu = kn;
+    if(hazir){ o.textContent = kn + ' ✅'; o.dataset.mevcut = 'true'; hazirSayi++; }
+    else { o.textContent = kn + ' 📖 (MEB Kitabı)'; o.dataset.mevcut = 'false'; }
+    k.appendChild(o);
+  });
+  k.disabled = false;
+  $('#konuSayisi').textContent = `(${hazirSayi}/${konular.length} uygulamada hazır)`;
+  $('#konuHint').innerHTML = hazirSayi === konular.length
+    ? `✅ Bu dersin <b>tüm ${konular.length} konusu</b> uygulamada hazır.`
+    : `Bu derste <b>${hazirSayi}/${konular.length}</b> konu uygulamada hazır (✅). 📖 işaretli bir konu seçersen sistem MEB'in resmi kitabından/programından o konuyu <b>kendisi arka planda çeker ve dersi oluşturur</b> — hiçbir yere yönlendirilmezsin.`;
+  updateStartState();
+}
+function updateStartState(){
+  const level = $('#level').value, grade = $('#grade').value;
+  const subject = $('#subject').value, konu = $('#konu').value;
+  const konuKey = resolveKonuKey(konu);
+  const hazir = konu && !!KONU_ANLATIM[konuKey] && !!SORU_HAVUZU[konuKey];
+  $('#startBtn').disabled = !(level && grade && subject && hazir);
+
+  const h = $('#readyHint');
+  if(!level){h.innerHTML='Başlamak için: (a) kademe+sınıf+ders+konu seç <b>veya</b> (b) kaynak ekleyip "Sadece Kaynağı Analiz Et"e bas.'; return;}
+  if(!grade){h.textContent='Sınıf seç.'; return;}
+  if(!subject){h.textContent='Ders seç.'; return;}
+  if(!konu){h.innerHTML='Bir konu seç — ✅ olanlar hazır, 📖 olanlar MEB kitabına yönlendirir. <b>🤖 Ya da kaynak-only modu dene.</b>'; return;}
+  if(!hazir){h.textContent='📖 Bu konu uygulamada değil.'; return;}
+  h.innerHTML = `✔ Hazır — <b>${grade}. Sınıf ${subject} · ${konu}</b>`;
+}
+
+/* =========================================================
+   DOSYA YÜKLEME + PARSE
+   ========================================================= */
+async function handleFiles(files){
+  for(const f of files){
+    if(!f || !f.name) continue;
+    const ext = (f.name.split('.').pop()||'').toLowerCase();
+    const isImage = f.type.startsWith('image/');
+    const entry = {name:f.name, size:f.size, type:f.type, ext, isImage, preview:null, file:f};
+    if(isImage){
+      const r = new FileReader();
+      r.onload = e => {entry.preview = e.target.result; renderFileList();};
+      r.readAsDataURL(f);
+    }
+    uploadedFiles.push(entry);
+  }
+  renderFileList();
+  updateSourceOnlyBtn();
+}
+function renderFileList(){
+  const box = $('#fileList'); box.innerHTML = '';
+  if(uploadedFiles.length === 0){ return; }
+  uploadedFiles.forEach((f,i)=>{
+    const div = document.createElement('div'); div.className = 'file-item';
+    const icon = f.isImage ? '' : (FILE_ICONS[f.ext] || '📄');
+    div.innerHTML = `
+      ${f.isImage && f.preview ? `<img src="${f.preview}" class="file-thumb" alt="">` : `<span class="file-icon">${icon}</span>`}
+      <div class="file-meta">
+        <div class="file-name">${escapeHtml(f.name)}</div>
+        <div class="file-size">${formatSize(f.size)} · ${(f.ext||'DOSYA').toUpperCase()}</div>
+      </div>
+      <button class="file-remove" data-i="${i}">✕</button>`;
+    box.appendChild(div);
+  });
+  box.querySelectorAll('.file-remove').forEach(b=>{
+    b.addEventListener('click', ()=>{ uploadedFiles.splice(Number(b.dataset.i), 1); renderFileList(); updateSourceOnlyBtn(); });
+  });
+}
+
+async function extractPdfTextFromBuffer(buf){
+  if(!window.pdfjsLib) throw new Error('pdf.js yüklenemedi');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf = await pdfjsLib.getDocument({data:buf}).promise;
+  let txt = ''; const max = Math.min(pdf.numPages, 50);
+  for(let i=1;i<=max;i++){
+    const p = await pdf.getPage(i);
+    const c = await p.getTextContent();
+    txt += c.items.map(it=>it.str).join(' ') + '\n';
+  }
+  if(pdf.numPages > 50) txt += `\n[... ilk 50 sayfa okundu, toplam ${pdf.numPages} sayfa]`;
+  return txt;
+}
+async function extractPdfText(file){
+  return extractPdfTextFromBuffer(await file.arrayBuffer());
+}
+async function extractDocxText(file){
+  if(!window.mammoth) throw new Error('mammoth.js yüklenemedi');
+  const buf = await file.arrayBuffer();
+  const res = await mammoth.extractRawText({arrayBuffer:buf});
+  return res.value || '[Word dosyası okundu ama metin bulunamadı]';
+}
+async function extractXlsxText(file){
+  if(!window.XLSX) throw new Error('SheetJS yüklenemedi');
+  const buf = await file.arrayBuffer();
+  const wb = XLSX.read(buf, {type:'array'});
+  let txt = '';
+  for(const name of wb.SheetNames){
+    txt += `\n[Sayfa: ${name}]\n${XLSX.utils.sheet_to_csv(wb.Sheets[name])}\n`;
+  }
+  return txt || '[Excel okundu ama boş]';
+}
+async function extractPptxText(file){
+  if(!window.JSZip) throw new Error('JSZip yüklenemedi');
+  const buf = await file.arrayBuffer();
+  const zip = await JSZip.loadAsync(buf);
+  const slideFiles = Object.keys(zip.files).filter(f=>/^ppt\/slides\/slide\d+\.xml$/.test(f))
+    .sort((a,b)=>parseInt(a.match(/slide(\d+)/)[1]) - parseInt(b.match(/slide(\d+)/)[1]));
+  let txt = '';
+  for(const s of slideFiles){
+    const xml = await zip.file(s).async('string');
+    const matches = [...xml.matchAll(/<a:t>([^<]*)<\/a:t>/g)];
+    const slideText = matches.map(m=>m[1]).join(' ').trim();
+    if(slideText) txt += `\n[Slayt ${s.match(/slide(\d+)/)[1]}]\n${slideText}\n`;
+  }
+  return txt || '[Sunum okundu ama metin yok]';
+}
+async function extractCsvText(file){
+  return (await file.text()).slice(0, 50000);
+}
+async function extractText(file){
+  const ext = (file.name.split('.').pop()||'').toLowerCase();
+  if(ext === 'pdf') return await extractPdfText(file);
+  if(ext === 'docx') return await extractDocxText(file);
+  if(ext === 'xlsx' || ext === 'xls') return await extractXlsxText(file);
+  if(ext === 'pptx') return await extractPptxText(file);
+  if(ext === 'csv') return await extractCsvText(file);
+  if(ext === 'doc' || ext === 'ppt') return `[${ext.toUpperCase()} eski format — lütfen ${ext==='doc'?'DOCX':'PPTX'} kullan]`;
+  return '';
+}
+
+/* =========================================================
+   URL KAYNAK ÇEKME
+   ========================================================= */
+async function fetchUrlSource(url){
+  if(backendAvailable){
+    try{
+      setStatus('Backend ile çekiliyor...', 'info');
+      const res = await fetch(`${BACKEND_URL}/fetch?url=${encodeURIComponent(url)}`);
+      if(res.ok){
+        const data = await res.json();
+        if(data.error) throw new Error(data.error);
+        setStatus(`Backend ile çekildi (${(data.text||'').length} kr).`, 'ok');
+        return { url, text: data.text || '', type: data.type || 'html' };
+      }
+    } catch(e){ console.warn('Backend hata:', e); }
+  }
+  setStatus('CORS proxy deneniyor...', 'info');
+  const proxies = [
+    u => `https://api.allorigins.win/raw?url=${encodeURIComponent(u)}`,
+    u => `https://corsproxy.io/?${encodeURIComponent(u)}`,
+    u => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(u)}`,
+    u => `https://thingproxy.freeboard.io/fetch/${u}`
+  ];
+  const isPdfUrl = url.toLowerCase().split('?')[0].endsWith('.pdf');
+  for(let i=0;i<proxies.length;i++){
+    try{
+      setStatus(`Proxy ${i+1}/${proxies.length} deneniyor...`, 'info');
+      const res = await fetch(proxies[i](url));
+      if(!res.ok) continue;
+      const ct = res.headers.get('content-type') || '';
+      if(isPdfUrl || ct.includes('application/pdf')){
+        const buf = await res.arrayBuffer();
+        // Proxy bir hata sayfası (HTML/JSON) döndürmüş olabilir; gerçek PDF mi kontrol et.
+        const head = new TextDecoder('utf-8', {fatal:false}).decode(buf.slice(0,5));
+        if(!head.startsWith('%PDF')) continue;
+        const text = await extractPdfTextFromBuffer(buf);
+        if(text && text.length > 100){
+          setStatus(`PDF çekildi ve okundu (${text.length} kr).`, 'ok');
+          return { url, text, type:'pdf' };
+        }
+        continue;
+      }
+      const text = await res.text();
+      if(text && text.length > 100){
+        setStatus(`Çekildi (${text.length} kr).`, 'ok');
+        return { url, text, type:'html' };
+      }
+    } catch(e){ console.warn('Proxy denemesi başarısız:', proxies[i](url), e); }
+  }
+  setStatus('Hiçbir proxy çalışmadı.', 'err');
+  return null;
+}
+
+/* =========================================================
+   🆕 RESMİ MEB KAYNAK HARİTASI
+   Doğrulanmış "Türkiye Yüzyılı Maarif Modeli" öğretim programı PDF'leri.
+   Konu seçilince kullanıcıyı başka yere atmak yerine uygulama bu
+   kaynaklardan ilgili bölümü kendisi çekip dersi/quiz'i üretir.
+   ========================================================= */
+const KAYNAK_URLS = {
+  'T.C. İnkılap Tarihi ve Atatürkçülük|8': ['https://tymm.meb.gov.tr/upload/program/2024programink8Onayli.pdf'],
+  'Matematik|2': ['https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf'],
+  'Matematik|3': ['https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf'],
+  'Matematik|4': ['https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf'],
+  'Türkçe|2': ['https://mufredat.meb.gov.tr/Dosyalar/202681493354625-Türkçe (1-4) DÖP TTKB.pdf'],
+  'Türkçe|3': ['https://mufredat.meb.gov.tr/Dosyalar/202681493354625-Türkçe (1-4) DÖP TTKB.pdf'],
+  'Türkçe|4': ['https://mufredat.meb.gov.tr/Dosyalar/202681493354625-Türkçe (1-4) DÖP TTKB.pdf'],
+  'Hayat Bilgisi|2': ['https://tymm.meb.gov.tr/upload/program/2024programhay123Onayli.pdf'],
+  'Hayat Bilgisi|3': ['https://tymm.meb.gov.tr/upload/program/2024programhay123Onayli.pdf'],
+  'Fen Bilimleri|3': ['https://tymm.meb.gov.tr/upload/program/2024programfen345678Onayli.pdf'],
+  'Fen Bilimleri|4': ['https://tymm.meb.gov.tr/upload/program/2024programfen345678Onayli.pdf'],
+  'Fen Bilimleri|5': ['https://tymm.meb.gov.tr/upload/program/2024programfen345678Onayli.pdf'],
+  'Fen Bilimleri|6': ['https://tymm.meb.gov.tr/upload/program/2024programfen345678Onayli.pdf'],
+  'Fen Bilimleri|7': ['https://tymm.meb.gov.tr/upload/program/2024programfen345678Onayli.pdf'],
+  'Fen Bilimleri|8': ['https://tymm.meb.gov.tr/upload/program/2024programfen345678Onayli.pdf'],
+  'Sosyal Bilgiler|4': ['https://tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf'],
+  'Sosyal Bilgiler|5': ['https://tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf'],
+  'Sosyal Bilgiler|6': ['https://tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf'],
+  'Sosyal Bilgiler|7': ['https://tymm.meb.gov.tr/assets/pdf/sosyal-bilgiler-dersi_20260902_111029_619.pdf'],
+  'Türkçe|5': ['https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf'],
+  'Türkçe|6': ['https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf'],
+  'Türkçe|7': ['https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf'],
+  'Türkçe|8': ['https://tymm.meb.gov.tr/assets/pdf/ortaokul-turkce-dersi_20260902_111157_977.pdf'],
+  'Matematik|5': ['https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik (5-8) DÖP.pdf'],
+  'Matematik|6': ['https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik (5-8) DÖP.pdf'],
+  'Matematik|7': ['https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik (5-8) DÖP.pdf'],
+  'Matematik|8': ['https://mufredat.meb.gov.tr/Dosyalar/202681491243620-Matematik (5-8) DÖP.pdf'],
+  'Matematik|9': ['https://mufredat.meb.gov.tr/Dosyalar/202582695225533-matematik.pdf'],
+  'Matematik|10': ['https://mufredat.meb.gov.tr/Dosyalar/202582695225533-matematik.pdf'],
+  'Matematik|11': ['https://mufredat.meb.gov.tr/Dosyalar/202582695225533-matematik.pdf'],
+  'Tarih|9': ['https://mufredat.meb.gov.tr/Dosyalar/202582695425908-tarih.pdf'],
+  'Tarih|10': ['https://mufredat.meb.gov.tr/Dosyalar/202582695425908-tarih.pdf'],
+  'Tarih|11': ['https://mufredat.meb.gov.tr/Dosyalar/202582695425908-tarih.pdf']
+};
+
+/* Konu başlığındaki kelimelerle büyük PDF metninde en iyi eşleşen bölgeyi
+   bulup etrafından bir pencere (varsayılan ~18000 karakter) döndürür.
+   Böylece 400-650 bin karakterlik koca bir programı tüm haliyle analiz
+   etmek yerine, gerçekten ilgili "içerik çerçevesi" bölümü kullanılır. */
+function konuBolgesiniBul(fullText, konuAdi, pencere = 18000){
+  const metin = normalize(fullText);
+  const kelimeler = normalize(konuAdi).split(/\s+/).filter(w => w.length > 2);
+  let enIyiIndex = -1, enIyiPuan = 0;
+  if(kelimeler.length){
+    // Önce tam konu adını ara
+    const tamIdx = metin.indexOf(normalize(konuAdi));
+    if(tamIdx >= 0){ enIyiIndex = tamIdx; enIyiPuan = kelimeler.length; }
+    else {
+      // Yoksa en çok kelimenin bir arada geçtiği pencereyi tara (kaba ama etkili)
+      const adim = 2000;
+      for(let i=0;i<metin.length;i+=adim){
+        const parca = metin.slice(i, i+adim+500);
+        let puan = 0;
+        kelimeler.forEach(k=>{ if(parca.includes(k)) puan++; });
+        if(puan > enIyiPuan){ enIyiPuan = puan; enIyiIndex = i; }
+      }
+    }
+  }
+  if(enIyiIndex < 0 || enIyiPuan === 0) return fullText.slice(0, pencere);
+  const basla = Math.max(0, enIyiIndex - Math.floor(pencere*0.15));
+  return fullText.slice(basla, basla + pencere);
+}
+
+/* =========================================================
+   🆕 KİTAPTAN OTOMATİK KONU GETİRME
+   Kullanıcıyı Google'a/harici siteye hiç atmadan, resmi MEB kaynağını
+   (KAYNAK_URLS) arka planda çekip o konunun bölümünü bulur, analiz eder
+   ve dersi+sınavı kendisi üretir — tıpkı masadaki öğretmenin arkasındaki
+   kitaba bakması gibi.
+   ========================================================= */
+async function kitaptanOtomatikGetir(konuAdi){
+  const ders = $('#subject').value || '';
+  const sinif = $('#grade').value || '';
+  const anahtar = `${ders}|${sinif}`;
+  const kaynaklar = KAYNAK_URLS[anahtar];
+
+  const hint = $('#konuHint');
+  const eskiHint = hint.innerHTML;
+  $('#konu').disabled = true;
+
+  if(!kaynaklar || !kaynaklar.length){
+    hint.innerHTML = `⚠️ "<b>${konuAdi}</b>" için otomatik tanınan bir resmi kaynağım yok. Aşağıdaki "Kaynak Ekle" bölümünden ilgili PDF'i kendin yükleyebilir ya da "🤖 Sadece Kaynağı Analiz Et"i kullanabilirsin.`;
+    $('#konu').disabled = false;
+    $('#konu').value = '';
+    updateStartState();
+    return;
+  }
+
+  try{
+    hint.innerHTML = `📖 "<b>${konuAdi}</b>" konusu MEB'in resmi kaynağından çekiliyor, lütfen bekle...`;
+    setStatus(`📖 Kitaptan "${konuAdi}" getiriliyor...`, 'analyzing');
+
+    let kaynakMetni = '';
+    let hataOldu = null;
+    for(const url of kaynaklar){
+      try{
+        const sonuc = await fetchUrlSource(url);
+        if(sonuc?.text && sonuc.text.length > 200){ kaynakMetni = sonuc.text; break; }
+      } catch(e){ hataOldu = e; console.warn('Kaynak çekme hatası:', url, e); }
+    }
+
+    if(!kaynakMetni){
+      hint.innerHTML = `⚠️ "<b>${konuAdi}</b>" için resmi kaynağa şu an ulaşılamadı (ağ/proxy sorunu olabilir). Aşağıdaki "Kaynak Ekle" bölümünden PDF yükleyip deneyebilirsin.`;
+      setStatus('❌ Resmi kaynağa ulaşılamadı.', 'err');
+      $('#konu').disabled = false;
+      $('#konu').value = '';
+      updateStartState();
+      return;
+    }
+
+    // Koca programın içinden sadece bu konuyla ilgili bölgeyi çıkar
+    const bolge = konuBolgesiniBul(kaynakMetni, konuAdi);
+    const analysis = analyzeSource(bolge);
+
+    if(analysis.allSentences.length < 3){
+      hint.innerHTML = `⚠️ Kaynak bulundu ama "<b>${konuAdi}</b>" için yeterli metin çıkarılamadı. "Kaynak Ekle" bölümünden manuel deneyebilirsin.`;
+      setStatus('⚠️ Kaynaktan yeterli cümle çıkarılamadı.', 'err');
+      $('#konu').disabled = false;
+      $('#konu').value = '';
+      updateStartState();
+      return;
+    }
+
+    const lesson = generateLessonFromSource(analysis, `MEB Resmi Kaynak — ${konuAdi}`);
+    lesson.baslik = konuAdi; // gerçek konu adını koru
+    const quiz = generateQuestionsFromSource(analysis, 10);
+
+    if(quiz.length === 0){
+      hint.innerHTML = `⚠️ "<b>${konuAdi}</b>" için kaynaktan soru üretilemedi. "Kaynak Ekle" bölümünden manuel deneyebilirsin.`;
+      setStatus('⚠️ Kaynaktan soru üretilemedi.', 'err');
+      $('#konu').disabled = false;
+      $('#konu').value = '';
+      updateStartState();
+      return;
+    }
+
+    state = {
+      level: $('#level').value, grade: sinif, subject: ders,
+      konuKey: '__custom__', konu: konuAdi,
+      hedef: Math.max(90, Math.min(100, parseInt($('#hedef').value) || 90)),
+      files: [], sorular: [], cevaplar: {},
+      denemeNo: 1, yanlislar: [], ekMetin: '',
+      isCustomSource: true,
+      customLesson: lesson,
+      customQuiz: quiz,
+      sourceAnalysis: analysis,
+      sourceName: `MEB Resmi Kaynak (${kaynaklar[0]})`
+    };
+
+    setStatus(`✅ "${konuAdi}" resmi kaynaktan oluşturuldu (${analysis.allSentences.length} cümle, ${analysis.keywords.length} kavram).`, 'ok');
+    renderLesson();
+    setStep('teach');
+    saveProgress('teach');
+    $('#setup').classList.add('hidden');
+    $('#teach').classList.remove('hidden');
+    $('#quiz').classList.add('hidden');
+    $('#result').classList.add('hidden');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } catch(e){
+    console.error(e);
+    hint.innerHTML = `❌ Beklenmeyen bir hata oluştu: ${e.message}. "Kaynak Ekle" bölümünden manuel deneyebilirsin.`;
+    setStatus('❌ Hata: ' + e.message, 'err');
+  } finally {
+    $('#konu').disabled = false;
+  }
+}
+
+/* =========================================================
+   DERS ANLATIMI RENDER
+   ========================================================= */
+function renderLesson(){
+  const konu = getCurrentLesson();
+  if(!konu) return;
+
+  const contextBar = $('#teachContext');
+  if(state.isCustomSource){
+    contextBar.className = 'context-bar custom';
+    contextBar.innerHTML = `🤖 <b>Kaynak Analizi</b> · ${escapeHtml(state.sourceName)} · ${state.sourceAnalysis.allSentences.length} cümle · ${state.sourceAnalysis.keywords.length} kavram · Hedef: ${state.hedef}+`;
+  } else {
+    contextBar.className = 'context-bar';
+    contextBar.innerHTML = `<b>${state.grade}. Sınıf · ${state.subject} · ${konu.baslik}</b> · Hedef: ${state.hedef}+`;
+  }
+
+  let html = `
+    <div class="hoca-header ${state.isCustomSource?'custom':''}">
+      <div class="meta-line">${escapeHtml(konu.seviye)}</div>
+      <h3>${escapeHtml(konu.baslik)}</h3>
+      <div class="seviye">🎯 Hedef: ${state.hedef}+ puan</div>
+    </div>
+    <div class="hoca-giris">${escapeHtml(konu.giris||'')}</div>
+  `;
+
+  if(konu.kazanimlar?.length){
+    html += `<div class="section-title"><span class="icon">🎯</span> Kazanımlar</div>
+      <ul class="kazanim-list">${konu.kazanimlar.map(k=>`<li>${escapeHtml(k)}</li>`).join('')}</ul>`;
+  }
+  if(konu.kavramlar?.length){
+    html += `<div class="section-title"><span class="icon">📚</span> Temel Kavramlar</div>
+      <div class="kavram-grid">${konu.kavramlar.map(k=>`<div class="kavram"><div class="terim">${escapeHtml(k.terim)}</div><div class="tanim">${escapeHtml(k.tanim)}</div></div>`).join('')}</div>`;
+  }
+  if(konu.bolumler?.length){
+    html += `<div class="section-title"><span class="icon">📖</span> Konu Anlatımı</div>`;
+    konu.bolumler.forEach((b,i)=>{
+      html += `<div class="bolum">
+        <h4><span class="num">${i+1}</span>${escapeHtml(b.baslik)}</h4>
+        ${(b.icerik||[]).map(p=>`<p>${escapeHtml(p)}</p>`).join('')}
+        ${b.formul ? `<div style="background:#0e1c2f;padding:10px 14px;border-radius:8px;border-left:3px solid var(--ok);margin:10px 0;font-family:Consolas,monospace;color:#7dd3fc;">${escapeHtml(b.formul)}</div>` : ''}
+      </div>`;
+    });
+  }
+  if(konu.ipuclari?.length){
+    html += `<div class="section-title"><span class="icon">🔑</span> Püf Noktaları</div>
+      <ul class="ipucu-liste">${konu.ipuclari.map(i=>`<li>${escapeHtml(i)}</li>`).join('')}</ul>`;
+  }
+  if(konu.ozet?.length){
+    html += `<div class="section-title"><span class="icon">📌</span> Özet</div>
+      <div class="ozet-kutu"><ul>${konu.ozet.map(o=>`<li><b>→</b> ${escapeHtml(o)}</li>`).join('')}</ul></div>`;
+  }
+
+  $('#lessonBox').innerHTML = html;
+}
+
+/* =========================================================
+   SINAV
+   ========================================================= */
+function startQuiz(){
+  let havuz;
+  if (state.isCustomSource) {
+    // 🔧 DÜZELTME: Burada her "Yeniden Test"te sıfırdan yeni rastgele sorular
+    // üretiliyordu, bu yüzden yanlış yapılan sorulara hiç odaklanılmıyordu.
+    // Artık dersle birlikte bir kere üretilen sabit soru havuzu (state.customQuiz)
+    // tekrar kullanılıyor, böylece ID'ler kararlı kalıyor ve "yanlislar" filtresi
+    // normal konu akışındaki gibi çalışabiliyor.
+    havuz = (state.customQuiz && state.customQuiz.length)
+      ? state.customQuiz.map(s => siklariKaristir({...s}))
+      : generateQuestionsFromSource(state.sourceAnalysis, 10);
+    if (havuz.length === 0) { alert('Kaynaktan soru üretilemedi.'); return; }
+    if (state.denemeNo > 1 && state.yanlislar?.length) {
+      const filtered = havuz.filter(s => state.yanlislar.includes(s.id));
+      if (filtered.length) havuz = filtered;
+    }
+  } else {
+    havuz = (SORU_HAVUZU[state.konuKey] || []).map(s => siklariKaristir({...s}));
+    if (havuz.length === 0) { alert('Bu konuda soru yok.'); return; }
+    if (state.denemeNo > 1 && state.yanlislar?.length) {
+      const filtered = havuz.filter(s => state.yanlislar.includes(s.id));
+      if (filtered.length) havuz = filtered;
+    }
+  }
+
+  state.sorular = havuz.slice(0, 10);
+  state.cevaplar = {};
+
+  renderQuiz();
+  setStep('quiz');
+  saveProgress('quiz');
+  $('#setup').classList.add('hidden');
+  $('#teach').classList.add('hidden');
+  $('#quiz').classList.remove('hidden');
+  $('#result').classList.add('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function renderQuiz(){
+  const konu = getCurrentLesson();
+  const ctx = $('#quizContext');
+  if(state.isCustomSource){
+    ctx.className = 'context-bar custom';
+    ctx.innerHTML = `🤖 <b>${escapeHtml(konu.baslik)}</b> · Deneme #${state.denemeNo} · ${state.sorular.length} soru (kaynaktan üretildi)`;
+  } else {
+    ctx.className = 'context-bar';
+    ctx.innerHTML = `<b>${state.grade}. Sınıf · ${state.subject} · ${konu.baslik}</b> · Deneme #${state.denemeNo} · ${state.sorular.length} soru`;
+  }
+
+  let html = '';
+  state.sorular.forEach((s,i)=>{
+    html += `<div class="q" id="q-${i}">
+      <div class="stem"><span class="qnum">${i+1}</span><div>${escapeHtml(s.soru)}</div></div>`;
+    s.secenekler.forEach((opt,oi)=>{
+      html += `<label class="opt" data-qi="${i}" data-oi="${oi}">
+        <input type="radio" name="q${i}" value="${oi}">
+        <span>${escapeHtml(opt)}</span>
+      </label>`;
+    });
+    html += `</div>`;
+  });
+  $('#questions').innerHTML = html;
+
+  $$('.opt').forEach(opt=>{
+    opt.addEventListener('click', function(){
+      const qi = parseInt(this.dataset.qi);
+      const oi = parseInt(this.dataset.oi);
+      state.cevaplar[qi] = oi;
+      $(`#q-${qi}`).querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+      this.classList.add('selected');
+      const inp = this.querySelector('input');
+      if(inp) inp.checked = true;
+      updateLive();
+      saveProgress('quiz');
+    });
+  });
+
+  // 🔧 DÜZELTME: "Devam Et" ile geri dönüldüğünde daha önce işaretlenen
+  // cevaplar görsel olarak kayboluyordu (state'te duruyordu ama ekranda
+  // hiçbir seçenek işaretli görünmüyor, puan 0 gösteriliyordu).
+  // Mevcut cevapları ekranda da geri yükle:
+  Object.keys(state.cevaplar).forEach(qiStr=>{
+    const qi = parseInt(qiStr);
+    const oi = state.cevaplar[qi];
+    const secili = document.querySelector(`.opt[data-qi="${qi}"][data-oi="${oi}"]`);
+    if(secili){
+      secili.classList.add('selected');
+      const inp = secili.querySelector('input');
+      if(inp) inp.checked = true;
+    }
+  });
+  updateLive();
+}
+
+function updateLive(){
+  if(!state.sorular.length) return;
+  let dogru = 0;
+  state.sorular.forEach((s,i)=>{ if(state.cevaplar[i] === s.cevap) dogru++; });
+  $('#liveScore').textContent = `Puan: ${dogru} / ${state.sorular.length}`;
+  const yuzde = (Object.keys(state.cevaplar).length / state.sorular.length) * 100;
+  $('#progBar').style.width = yuzde + '%';
+}
+
+/* =========================================================
+   SONUÇ
+   ========================================================= */
+function showResult(){
+  if(!state.sorular.length){ alert('Değerlendirilecek soru yok.'); return; }
+  let dogru = 0;
+  const yanlislar = [];
+  state.sorular.forEach((s,i)=>{
+    if(state.cevaplar[i] === s.cevap) dogru++;
+    else yanlislar.push(s.id);
+  });
+  state.yanlislar = yanlislar;
+  const puan = Math.round((dogru / state.sorular.length) * 100);
+  const gecti = puan >= state.hedef;
+
+  // 🆕 Her sınav sonunda XP/seviye/seri/rozet güncelle (sadece ilk denemede
+  // tekrar tekrar XP kazanmayı önlemek yerine her bitirmede ödüllendiriyoruz,
+  // çünkü "Yeniden Test" de gerçek bir çalışma turu).
+  const konuAdiStats = state.isCustomSource ? (getCurrentLesson()?.baslik || state.konu) : `${state.subject} · ${getCurrentLesson()?.baslik || ''}`;
+  updateStatsAfterQuiz({ dogru, toplam: state.sorular.length, puan, konuAdi: konuAdiStats, hedefTutturuldu: gecti });
+
+  setStep('result');
+  saveProgress('result');
+  $('#quiz').classList.add('hidden');
+  $('#result').classList.remove('hidden');
+
+  const konu = getCurrentLesson();
+  const ctx = $('#resultContext');
+  if(state.isCustomSource){
+    ctx.className = 'context-bar custom';
+    ctx.innerHTML = `🤖 <b>${escapeHtml(konu.baslik)}</b> · Kaynak: ${escapeHtml(state.sourceName)} · Hedef: ${state.hedef}+`;
+  } else {
+    ctx.className = 'context-bar';
+    ctx.innerHTML = `<b>${state.grade}. Sınıf · ${state.subject} · ${konu.baslik}</b> · Hedef: ${state.hedef}+`;
+  }
+
+  const cevre = 2 * Math.PI * 60;
+  const offset = cevre * (1 - puan/100);
+  const renk = puan >= state.hedef ? 'var(--ok)' : (puan >= 60 ? 'var(--warn)' : 'var(--bad)');
+
+  $('#scoreBox').innerHTML = `
+    <div class="score-box ${gecti ? 'pass':'fail'}">
+      <div class="ring-wrap">
+        <svg width="150" height="150">
+          <circle class="ring-bg" cx="75" cy="75" r="60"></circle>
+          <circle class="ring-fg" cx="75" cy="75" r="60"
+            style="stroke:${renk}; stroke-dasharray:${cevre}; stroke-dashoffset:${offset};"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="score-num" style="color:${renk}">${puan}</div>
+          <div class="ring-sub">/ 100</div>
+        </div>
+      </div>
+      <div style="font-size:1.2rem; font-weight:700; color:${renk}">
+        ${gecti ? '🎉 Hedefe ulaştın!' : '📈 Daha çalışmalısın'}
+      </div>
+      <div class="feedback">${dogru} / ${state.sorular.length} doğru · Hedef ${state.hedef}</div>
+    </div>
+  `;
+
+  let ah = '';
+  state.sorular.forEach((s,i)=>{
+    const c = state.cevaplar[i];
+    if(c === s.cevap) return;
+    const secilen = c !== undefined ? s.secenekler[c] : '(boş)';
+    const dogruCev = s.secenekler[s.cevap];
+    const neden = (c !== undefined && s.hataNedenleri?.[c]) || 'Yanlış seçim';
+    ah += `<div class="analysis">
+      <div class="analysis-head" onclick="this.parentElement.classList.toggle('open')">
+        <div><b>Soru ${i+1}:</b> ${escapeHtml(s.soru.slice(0, 100))}${s.soru.length > 100 ? '...' : ''}</div>
+        <span class="chev">▶</span>
+      </div>
+      <div class="analysis-body">
+        <p><b>Senin cevabın:</b> ${escapeHtml(secilen)}</p>
+        <p><b>Doğru cevap:</b> ${escapeHtml(dogruCev)}</p>
+        <div class="cause">⚠️ ${escapeHtml(neden)}</div>
+        <p><b>Çözüm:</b> ${escapeHtml(s.cozum)}</p>
+      </div>
+    </div>`;
+  });
+  $('#analysisList').innerHTML = ah || '<p style="color:var(--ok);text-align:center;padding:20px;">🎯 Hiç yanlış yok!</p>';
+
+  if(gecti){
+    $('#retryBtn').classList.add('hidden');
+    $('#nextBtn').classList.remove('hidden');
+  } else {
+    $('#retryBtn').classList.remove('hidden');
+    $('#nextBtn').classList.add('hidden');
+  }
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+/* =========================================================
+   EVENT LISTENERS
+   ========================================================= */
+$('#level').addEventListener('change', populateGrades);
+$('#grade').addEventListener('change', populateSubjects);
+$('#subject').addEventListener('change', populateKonular);
+
+$('#konu').addEventListener('change', function(){
+  const secilen = this.options[this.selectedIndex];
+  if(!secilen) return;
+  if(secilen.dataset.mevcut === 'false'){
+    kitaptanOtomatikGetir(secilen.dataset.konu);
+    return;
+  }
+  updateStartState();
+});
+
+$('#fileInput').addEventListener('change', async (e) => {
+  await handleFiles(e.target.files);
+  e.target.value = '';
+});
+$('#dropZone').addEventListener('click', () => $('#fileInput').click());
+$('#dropZone').addEventListener('dragover', e => {e.preventDefault(); e.currentTarget.classList.add('drag-over');});
+$('#dropZone').addEventListener('dragleave', e => {e.currentTarget.classList.remove('drag-over');});
+$('#dropZone').addEventListener('drop', async e => {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  await handleFiles(e.dataTransfer.files);
+});
+
+$('#sourceText').addEventListener('input', updateSourceOnlyBtn);
+
+$('#fetchUrlBtn').addEventListener('click', async () => {
+  const url = $('#sourceUrl').value.trim();
+  if(!url) return;
+  setStatus('Çekiliyor...', 'info');
+  const result = await fetchUrlSource(url);
+  if(result && result.text){
+    fetchedSource = result;
+    const temiz = extractPlainText(result.text);
+    $('#sourceText').value = (temiz || result.text).slice(0, 50000);
+    setStatus(`Kaynak alındı.`, 'ok');
+    updateSourceOnlyBtn();
+  }
+});
+
+// Normal Ders Başlat
+$('#startBtn').addEventListener('click', async () => {
+  const level = $('#level').value, grade = $('#grade').value;
+  const subject = $('#subject').value, konu = $('#konu').value;
+  const hedef = Math.max(90, Math.min(100, parseInt($('#hedef').value) || 90));
+  const konuKey = resolveKonuKey(konu);
+
+  if(!KONU_ANLATIM[konuKey] || !SORU_HAVUZU[konuKey]){
+    alert('Bu konu uygulamada hazır değil.');
+    return;
+  }
+
+  state = { level, grade, subject, konuKey, konu, hedef,
+            files: uploadedFiles.slice(), sorular: [], cevaplar: {},
+            denemeNo: 1, yanlislar: [], ekMetin: '',
+            isCustomSource: false, customLesson: null, customQuiz: null,
+            sourceAnalysis: null, sourceName: '' };
+
+  renderLesson();
+  setStep('teach');
+  saveProgress('teach');
+  $('#setup').classList.add('hidden');
+  $('#teach').classList.remove('hidden');
+  $('#quiz').classList.add('hidden');
+  $('#result').classList.add('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+// 🤖 Sadece Kaynağı Analiz Et
+$('#sourceOnlyBtn').addEventListener('click', async () => {
+  const hasSource = uploadedFiles.length > 0 ||
+                    ($('#sourceText').value.trim().length > 50) ||
+                    (fetchedSource && fetchedSource.text.length > 50);
+  if(!hasSource){
+    alert('Lütfen önce bir kaynak ekleyin (metin, dosya veya URL).');
+    return;
+  }
+
+  setStatus('🤖 Kaynak analiz ediliyor...', 'analyzing');
+  $('#sourceOnlyBtn').disabled = true;
+
+  let fullText = '';
+  let sourceName = 'Kaynak';
+  const dosyaHatalari = [];
+
+  for(const f of uploadedFiles){
+    try {
+      const txt = await extractText(f.file);
+      if(txt && txt.length > 50){
+        fullText += '\n\n' + txt;
+        if(sourceName === 'Kaynak') sourceName = f.name;
+      } else {
+        dosyaHatalari.push(`${f.name}: metin çıkarılamadı (dosya boş veya desteklenmeyen biçimde olabilir)`);
+      }
+    } catch(e){
+      console.warn(e);
+      dosyaHatalari.push(`${f.name}: ${e.message}`);
+    }
+  }
+  if(fetchedSource?.text){
+    fullText += '\n\n' + fetchedSource.text;
+    if(sourceName === 'Kaynak') sourceName = 'URL Kaynağı';
+  }
+  const manual = $('#sourceText').value.trim();
+  if(manual) {
+    fullText += '\n\n' + manual;
+    if(sourceName === 'Kaynak') sourceName = 'Yapıştırılan Metin';
+  }
+
+  if(fullText.trim().length < 200){
+    const detay = dosyaHatalari.length ? ' Sorun(lar): ' + dosyaHatalari.join(' · ') : '';
+    setStatus('⚠️ Kaynak çok kısa veya okunamadı. En az 200 karakter gerekli.' + detay, 'err');
+    $('#sourceOnlyBtn').disabled = false;
+    return;
+  }
+  if(dosyaHatalari.length){
+    setStatus('⚠️ Bazı dosyalar okunamadı: ' + dosyaHatalari.join(' · ') + ' — diğer kaynaklarla devam ediliyor...', 'err');
+  }
+
+  try {
+    const analysis = analyzeSource(fullText);
+
+    if(analysis.allSentences.length < 3){
+      setStatus('⚠️ Kaynaktan yeterli cümle çıkarılamadı. Daha düzgün formatlı bir metin deneyin.', 'err');
+      $('#sourceOnlyBtn').disabled = false;
+      return;
+    }
+
+    const lesson = generateLessonFromSource(analysis, sourceName);
+    const quiz = generateQuestionsFromSource(analysis, 10);
+
+    if(quiz.length === 0){
+      setStatus('⚠️ Kaynaktan soru üretilemedi. Daha zengin bir kaynak deneyin.', 'err');
+      $('#sourceOnlyBtn').disabled = false;
+      return;
+    }
+
+    state = {
+      level: $('#level').value || 'kaynak',
+      grade: $('#grade').value || 'Kaynak',
+      subject: $('#subject').value || 'Otomatik Analiz',
+      konuKey: '__custom__',
+      konu: lesson.baslik,
+      hedef: Math.max(90, Math.min(100, parseInt($('#hedef').value) || 90)),
+      files: uploadedFiles.slice(),
+      sorular: [], cevaplar: {},
+      denemeNo: 1, yanlislar: [], ekMetin: '',
+      isCustomSource: true,
+      customLesson: lesson,
+      customQuiz: quiz,
+      sourceAnalysis: analysis,
+      sourceName: sourceName
+    };
+
+    const hataNotu = dosyaHatalari.length ? ` (Not: ${dosyaHatalari.join(' · ')})` : '';
+    setStatus(`✅ Analiz tamamlandı: ${analysis.sections.length} bölüm, ${analysis.allSentences.length} cümle, ${analysis.keywords.length} kavram${hataNotu}`, 'ok');
+
+    renderLesson();
+    setStep('teach');
+    saveProgress('teach');
+    $('#setup').classList.add('hidden');
+    $('#teach').classList.remove('hidden');
+    $('#quiz').classList.add('hidden');
+    $('#result').classList.add('hidden');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  } catch(e){
+    console.error(e);
+    setStatus('❌ Analiz sırasında hata: ' + e.message, 'err');
+  } finally {
+    $('#sourceOnlyBtn').disabled = false;
+  }
+});
+
+$('#resetBtn').addEventListener('click', () => {
+  if(!confirm('Her şey sıfırlanacak. Emin misin?')) return;
+  clearProgress();
+  location.reload();
+});
+$('#backBtn').addEventListener('click', () => { clearProgress(); location.reload(); });
+
+$('#toQuizBtn').addEventListener('click', startQuiz);
+$('#backToSetupBtn').addEventListener('click', () => {
+  $('#teach').classList.add('hidden');
+  $('#setup').classList.remove('hidden');
+  setStep('setup');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+$('#submitBtn').addEventListener('click', () => {
+  const bos = state.sorular.length - Object.keys(state.cevaplar).length;
+  if(bos > 0 && !confirm(`${bos} soru boş. Yine de bitirmek istiyor musun?`)) return;
+  showResult();
+});
+
+$('#retryBtn').addEventListener('click', () => {
+  state.denemeNo++;
+  startQuiz();
+});
+
+$('#nextBtn').addEventListener('click', () => {
+  clearProgress();
+  $('#result').classList.add('hidden');
+  $('#setup').classList.remove('hidden');
+  setStep('setup');
+  $('#konu').value = '';
+  state.isCustomSource = false;
+  updateStartState();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+});
+
+/* =========================================================
+   INIT
+   ========================================================= */
+populateGrades();
+checkBackend();
+updateSourceOnlyBtn();
+checkResumeBanner();
+updateStatsBar();
+</script>
+</body>
+</html>
+</body></html>
